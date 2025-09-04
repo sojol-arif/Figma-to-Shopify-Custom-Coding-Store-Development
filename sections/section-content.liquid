@@ -1,0 +1,587 @@
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+        <div class="section_inner">
+            {% for block in section.blocks %}
+                {% comment %}
+                  Capture Title
+                {% endcomment %}
+                {% liquid
+                    assign title = block.settings.title
+                    assign title_width = block.settings.title_width
+                    assign title_font_weight = block.settings.title_font_weight
+                %}
+                {%- capture section_title -%}
+                    {% if title != blank %}
+                        <h2 class="section-title" style="text-align: {{ block.settings.title_align }}; max-width: {{ title_width }}px; font-weight:{{ title_font_weight }}"> {{ title }} </h2>
+                    {% endif %}
+                {%- endcapture %}
+
+                {% comment %}
+                  Capture Title H3
+                {% endcomment %}
+                {% liquid
+                    assign title_h3 = block.settings.title_h3
+                %}
+                {%- capture section_title_h3 -%}
+                    {% if title_h3 != blank %}
+                        <h3 class="section-title-h3" style="text-align: {{ block.settings.title_align }}"> {{ title_h3 }} </h3>
+                    {% endif %}
+                {%- endcapture %}
+
+                {% comment %}
+                  Capture Description
+                {% endcomment %}
+                {% liquid
+                    assign paragraph = block.settings.paragraph
+                    assign paragraph_width = block.settings.paragraph_width
+                    assign text_align = block.settings.text_align
+                    assign title_align_only_text = block.settings.title_align_only_text
+                %}
+                {%- capture section_description -%}
+                     {% if paragraph != blank %}
+                        <div class="section-description" style="text-align: {{ title_align_only_text }}; max-width:{{ paragraph_width }}px; {% if text_align == 'center'  %} margin-left:auto; margin-right: auto; {% elsif text_align == 'right'  %}  margin-left:auto;  {% endif %}">
+                            {{ paragraph }}
+                        </div>
+                    {% endif %}
+                {%- endcapture %}
+
+                {% liquid
+                    assign subtext = block.settings.subtext
+                    assign subtext_align = block.settings.subtext_align
+                %}
+                {% capture subtext %}
+                   <div class="subtext" style="text-align: {{ subtext_align }}"> {{  subtext }} </div>
+                {% endcapture %}
+
+                {% case block.type %}
+                    {% when 'title' %}
+                        {{ section_title }}
+                    {% when 'title2' %}
+                        {{ section_title_h3 }}
+                    {% when 'description' %}
+                        {{ section_description }}
+                    {% when 'subtext' %}
+                        {{ subtext }}
+                {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px;
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section_inner{
+        display: flex;
+        justify-content: space-between;
+        {% if section.settings.flex_direction == 'column' %}
+            gap: 0;
+        {% else %}
+            gap: 50px;
+        {% endif %}
+        flex-direction: {{ section.settings.flex_direction }};
+        {% if section.settings.align_items_position_checkbox == true %}
+            align-items: {{ section.settings.align_items_position }};
+        {% endif %}
+        flex-wrap: wrap;
+    }
+    .section_{{ section.id }} .section-title-h3{
+        font-size: 42px;
+    }
+    .section_{{ section.id }} h2{
+        font-size: 62px;
+    }
+    .section_{{ section.id }} h3{
+        font-size: 36px;
+    }
+    .section_{{ section.id }} h4{
+        font-size: 24px;
+    }
+    .section_{{ section.id }} h5{
+        font-size: 20px;
+    }
+    .section_{{ section.id }} h2 + p,
+    .section_{{ section.id }} h3 + p,
+    .section_{{ section.id }} h4 + p,
+    .section_{{ section.id }} h2 + ol,
+    .section_{{ section.id }} h3 + ol,
+    .section_{{ section.id }} h4 + ol,
+    .section_{{ section.id }} h2 + ul,
+    .section_{{ section.id }} h3 + ul,
+    .section_{{ section.id }} h4 + ul,
+    .section_{{ section.id }} h2 + img,
+    .section_{{ section.id }} h3 + img,
+    .section_{{ section.id }} h4 + img{
+        margin-top: 5px;
+    }
+    .section_{{ section.id }} .section-description p + h2,
+    .section_{{ section.id }} .section-description p + h3,
+    .section_{{ section.id }} .section-description p + h4,
+    .section_{{ section.id }} .section-description p + h5,
+    .section_{{ section.id }} .section-description p + h6,
+    .section_{{ section.id }} .section-description ol + h2,
+    .section_{{ section.id }} .section-description ol + h3,
+    .section_{{ section.id }} .section-description ol + h4,
+    .section_{{ section.id }} .section-description ol + h5,
+    .section_{{ section.id }} .section-description ol + h6,
+    .section_{{ section.id }} .section-description ul + h2,
+    .section_{{ section.id }} .section-description ul + h3,
+    .section_{{ section.id }} .section-description ul + h4,
+    .section_{{ section.id }} .section-description ul + h5,
+    .section_{{ section.id }} .section-description ul + h6{
+        margin-top: 28px;
+    }
+    .section_{{ section.id }} .section_inner > div{
+        flex: 1;
+    }
+    .section_{{ section.id }} .subtext p{
+        font-weight: 400;
+    }
+    .section_{{ section.id }} .section-title + .subtext,
+    .section_{{ section.id }} .section-title + .section-description{
+        margin-top: 5px;
+    }
+    .section_{{ section.id }} h2 + .section-description,
+    .section_{{ section.id }} h3 + .section-description{
+        margin-top: 10px;
+    }
+    .section_{{ section.id }} .section-description {
+        text-align: {{ section.settings.text_align }}
+    }
+    .section_{{ section.id }} .section_inner .subtext {
+        margin-bottom: 22px;
+    }
+    .section_{{ section.id }} .section_inner .subtext p{
+        font-size: 20px;
+    }
+    .section_{{ section.id }} .section-description p{
+        font-size: 18px;
+        font-weight: light;
+        color: #3A3A3A;
+    }
+    .section_{{ section.id }} .section-description p{
+        font-size: 18px;
+        color: #3A3A3A;
+    }
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        .section_{{ section.id }} .section_inner{
+            {% if section.settings.flex_direction == 'column' %}
+                gap: 0;
+            {% else %}
+                gap: 40px;
+            {% endif %}
+        }
+        .section_{{ section.id }} h2{
+            font-size: 52px;
+        }
+        .section_{{ section.id }} h3{
+            font-size: 30px;
+        }
+        .section_{{ section.id }} .section-description{
+            max-width: 100% !important;
+        }
+        .section_{{ section.id }} .section-title-h3{
+            font-size: 36px;
+        }
+    }
+    @media only screen and (max-width: 799px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            {% if section.settings.flex_direction == 'column' %}
+                gap: 0;
+            {% else %}
+                gap: 0px;
+            {% endif %}
+        }
+        .section_{{ section.id }} h2{
+            font-size: 45px;
+        }
+        .section_{{ section.id }} h3{
+            font-size: 26px;
+        }
+        .section_{{ section.id }} .section-title-h3{
+            font-size: 34px;
+        }
+        .section_{{ section.id }} h4{
+            font-size: 20px;
+        }
+        .section_{{ section.id }} .section-image img{
+            width: 100%;
+        }
+        .section_{{ section.id }} .section-description p{
+            font-size: 16px;
+        }
+        .section_{{ section.id }} .section_inner .subtext p{
+            font-size: 18px;
+        }
+    }
+    @media only screen and (max-width: 480px) {
+        .section_{{ section.id }} h2{
+            font-size: 42px;
+        }
+    }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Section Image Text",
+  "settings": [
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "select",
+            "id": "flex_direction",
+            "label": "Content Position",
+            "options": [
+                {
+                    "value": "column",
+                    "label": "Column"
+                },
+                {
+                    "value": "row",
+                    "label": "Row"
+                }
+            ],
+            "default": "column"
+        },
+        {
+            "type": "checkbox",
+            "id": "align_items_position_checkbox",
+            "label": "Align Items Position",
+            "default": false
+        },
+        {
+            "type": "select",
+            "id": "align_items_position",
+            "label": "Content Position Align Items",
+            "options": [
+                {
+                    "value": "center",
+                    "label": "center"
+                },
+                {
+                    "value": "flex-start",
+                    "label": "flex-start"
+                },
+                {
+                    "value": "flex-end",
+                    "label": "flex-end"
+                }
+            ],
+            "default": "center"
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "blocks":[
+    {
+        "type": "title",
+        "name": "Title",
+        "settings": [
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Section Title"
+            },
+            {
+                "type": "select",
+                "id": "title_align",
+                "label": "Content Position",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "type": "range",
+                "id": "title_width",
+                "min": 0,
+                "max": 1300,
+                "step": 20,
+                "unit": "px",
+                "label": "Title Width",
+                "default": 1300
+            },
+            {
+                "type": "select",
+                "id": "title_font_weight",
+                "label": "Title Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "600",
+                        "label": "Semibold"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "700",
+            },
+        ]    
+    },
+    {
+        "type": "title2",
+        "name": "Title H3",
+        "settings": [
+            {
+                "type": "text",
+                "id": "title_h3",
+                "label": "Title H3",
+                "default": "Section Title H3"
+            },
+            {
+                "type": "select",
+                "id": "title_align",
+                "label": "Content Position",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left"
+            }
+        ]    
+    },
+    {
+        "type": "subtext",
+        "name": "SubText",
+        "settings": [
+            {
+                "type": "richtext",
+                "id": "subtext",
+                "label": "Sub Text",
+                "default": "<p> Section Sub Text </p>"
+            },
+            {
+                "type": "select",
+                "id": "subtext_align",
+                "label": "Text Align",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left"
+            },
+        ]    
+    },
+    {
+        "type": "description",
+        "name": "Description",
+        "settings": [
+            {
+                "type": "richtext",
+                "id": "paragraph",
+                "label": "Paragraph",
+                "default": "<p> There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour</p>"
+            },
+            {
+                "type": "select",
+                "id": "text_align",
+                "label": "Content Position",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "type": "select",
+                "id": "title_align_only_text",
+                "label": "Text Align",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left"
+            },
+            {
+                "type": "range",
+                "id": "paragraph_width",
+                "min": 0,
+                "max": 1300,
+                "step": 20,
+                "unit": "px",
+                "label": "Paragraph Width",
+                "default": 1300
+            },
+        ]    
+    }
+  ],
+  "presets": [
+    {
+        "name": "Section Content",
+        "blocks": [
+            {
+                "type": "title"
+            },
+            {
+                "type": "description"
+            }
+        ]
+    }
+  ]
+}
+{% endschema %}

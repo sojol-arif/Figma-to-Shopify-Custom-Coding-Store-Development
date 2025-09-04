@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+@font-face {
+    font-family: 'BDOGrotesk';
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/BDOGrotesk-Regular.woff2?v=1755082116') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'BDOGrotesk';
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/BDOGrotesk-Medium.woff2?v=1755082116') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'BDOGrotesk';
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/BDOGrotesk-Light.woff2?v=1755082116') format('woff2');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Bebas Neue", sans-serif;
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/BebasNeue-Regular.woff2?v=1755067517') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Bebas Neue", sans-serif;
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/BebasNeue-Regular.woff2?v=1755067517') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+@font-face {
+    font-family: 'Satoshi Regular';
+    font-style: normal;
+    font-weight: normal;
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/Satoshi-Regular.woff?v=1755153545') format('woff');
+}
+    
+
+@font-face {
+    font-family: 'Satoshi Medium';
+    font-style: normal;
+    font-weight: normal;
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/Satoshi-Medium.woff?v=1755153545') format('woff');
+}
+
+@font-face {
+    font-family: 'Satoshi Bold';
+    font-style: normal;
+    font-weight: normal;
+    src: url('https://cdn.shopify.com/s/files/1/0551/3304/4800/files/Satoshi-Bold.woff?v=1755153545') format('woff');
+}
+
+body:has(.custom-font){
+    font-family: 'BDOGrotesk';
+    font-weight: 300;
+    font-style: normal;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 799px){
+    .custom-font *{
+        font-size: 16px;
+    }
+}
+
+body .custom-font h1, 
+body .custom-font h2,
+body .custom-font h3,
+body .custom-font h4,
+body .custom-font h5,
+body .custom-font h6{
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: regular;
+}
+
+.custom-font p:not(:last-child),
+.custom-font ol,
+.custom-font ul
+{
+    margin-bottom: 14px;
+}
+
+.custom-font .section-content ol {
+    margin-left: 0;
+    counter-reset: li;
+    list-style-type: none;
+}
+
+.custom-font .section-content ol li{
+    position: relative;
+    padding-left: 40px;
+}
+
+.custom-font .section-content ol li:not(:last-child){
+    margin-bottom: 10px;
+    min-height: 30px;
+}
+
+.custom-font .section-content ol li:before {
+    counter-increment: li;
+    content: "0"counter(li) " ";
+    border-radius: 50%;
+    background: #FB5A3E;
+    min-width: 30px;
+    width: 30px !important;
+    height: 30px !important;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    position: absolute;
+    left: 0;
+}
+
+custom-font .section-content ul {
+    margin-left: 0;
+    list-style-type: none;
+}
+
+.custom-font .section-content ul li{
+    position: relative;
+    padding-left: 30px;
+}
+
+.custom-font .section-content ul li:not(:last-child){
+    margin-bottom: 15px;
+}
+
+.custom-font .section-content ul li:before {
+    content: "";
+    border-radius: 50%;
+    background: #FB5A3E;
+    min-width: 13px;
+    width: 13px !important;
+    height: 13px !important;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    position: absolute;
+    left: 0;
+    top: 8px;
+}
+html .custom-font {
+    background: #fff;
+}
+
+.custom-font strong {
+    font-weight: 700;
+}
+
+.custom-font p strong,
+.custom-font ol strong,
+.custom-font ul strong {
+    font-weight: 500;
+}
+
+.custom-font ol strong,
+.custom-font ul strong {
+    font-weight: 700;
+}
+
+
+/* For terms and condition page table css */
+/* New Custom CSS Arif Table */
+table {
+    border: 1px solid rgba(157,157,157, .09);
+    border-radius: 20px;
+    overflow: hidden;
+    border-collapse: unset;
+}
+
+.page__content.content.container.is-text.table.is-striped.is-bordered {
+    width: 100%;
+}
+
+table tbody tr:first-child {
+    background: #218AD3;
+    color: #fff !important;
+}
+
+table tbody tr:first-child th {
+    color: #fff !important;
+}
+
+table tbody tr:first-child th:last-child {
+    min-width: 382px;
+}
+
+table tbody tr:first-child th,
+table tbody tr td {
+    text-align: center !important;
+    vertical-align: middle !important;
+    border: none !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+    font-size: 18px;
+    font-family: 'BDOGrotesk';
+    font-weight: 300;
+}
+.table.is-striped tbody tr:not(.is-selected):nth-child(2n) {
+    background-color: rgba(157,157,157, .09) !important;
+}
+div#shopify-section-template--15636460535872__section_image_text_Xe6WEc + div {
+    background: #fff;
+    .one-whole.column{
+        p{
+            display: none;
+        }
+    }
+}
+/* For terms and condition page table css  end*/
+.shopify-section {
+    display: flex;
+    flex-direction: column;
+}

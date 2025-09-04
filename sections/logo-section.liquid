@@ -1,0 +1,425 @@
+
+{{ 'custom-font.css' | asset_url | stylesheet_tag }}
+{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+
+        {% comment %}
+            Section Title
+        {% endcomment %}
+        {% liquid
+            assign title2_text = section.settings.title2_text
+            assign title2_font_size = section.settings.title2_font_size
+            assign title2_font_size_desktop = section.settings.title2_font_size_desktop
+            assign title2_font_size_mobile = section.settings.title2_font_size_mobile
+            assign title2_font_weight = section.settings.title2_font_weight
+            assign title2_font_family = section.settings.title2_font_family
+        %}
+        {% if title2_text != blank %}
+            <style>
+                .section_{{ section.id }}  .section-title2{
+                    font-size: {{  title2_font_size}}px;
+                    font-weight: {{ title2_font_weight }};
+                    {% if title2_font_family == 'Bebas Neue' %}
+                        font-family: "Bebas Neue", sans-serif;
+                    {% elsif title2_font_family == 'BDOgrostek' %}
+                        font-family: 'BDOgrostek', sans-serif;
+                    {% else %}
+                        font-family: 'Satoshi', sans-serif;
+                    {% endif %}
+
+                    text-align: {{ section.settings.title2_font_align }};
+                }
+                @media only screen and (max-width: 1024px) {
+                    .section_{{ section.id }}  .section-title2{
+                        font-size: {{  title2_font_size_desktop }}px;
+                    }
+                }
+                @media only screen and (max-width: 799px) {
+                    .section_{{ section.id }} .section-title2{
+                        font-size: {{ title2_font_size_mobile }}px;
+                    }
+                }
+            </style>
+            <h2 class="section-title2"> {{ title2_text }} </h2>
+        {% endif %}
+            
+        <div class="section_inner">
+            <!-- Swiper -->
+            <div class="swiper logoSwiper">
+                <div class="swiper-wrapper">
+                    {% for block in section.blocks  %}
+                        {% liquid 
+                            assign logo = block.settings.logo_img
+                        %}
+                        {% if logo != blank %}
+                            <div class="swiper-slide"> {{ logo | image_url: width:auto | image_tag}}  </div>
+                        {% else %}
+                            <div class="swiper-slide"> 
+                                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                            </div>
+                        {% endif %}
+                        
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+ <!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- Initialize Swiper -->
+<script>
+var swiper = new Swiper(".logoSwiper", {
+    slidesPerView: 2,
+    spaceBetween: 10,
+    loop: true,
+    speed: 5000, // Adjust for desired speed
+    allowTouchMove: false,
+    autoplay: {
+        delay: 1,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: false,
+    },
+    breakpoints: {
+        640: {
+            slidesPerView: 3,
+            spaceBetween: 20,
+        },
+        768: {
+            slidesPerView: 4,
+            spaceBetween: 30,
+        },
+        1024: {
+            slidesPerView: 5,
+            spaceBetween: 40,
+        },
+    },
+});
+</script>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px; 
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section-title2 + .section_inner{
+        margin-top: 36px;
+    }
+    .section_{{ section.id }} .section_inner{
+        display: flex;
+        gap: {{ section.settings.section_content_flex_gap }}px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    .section_{{ section.id }} .section_inner > div{
+        flex: 1;
+    }
+    .section_{{ section.id }} .section-title2{
+        line-height: 1.225em;
+        color: #000;
+        text-transform: none;
+    }
+    /* Logo Section CSS */
+    .section_{{ section.id }} .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        max-width:500px !important;
+    }
+
+    .section_{{ section.id }} .logoSwiper{
+        width: 100%;
+    }
+    .section_{{ section.id }} .swiper-wrapper{
+        align-items:center;
+        transition-timing-function: linear !important; /* Important for smooth, continuous motion */
+    }
+    /* Logo Section CSS End */
+ 
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        .section_{{ section.id }} .section_inner{
+            gap: {{section.settings.section_content_flex_gap_mobile}}px;
+        }
+        .section_{{ section.id }} .swiper-button-next,
+        .section_{{ section.id }} .swiper-button-prev {
+            min-width: 50px;
+            min-height: 50px;
+            width:50px;
+            height:50px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+        .section_{{ section.id }}.section-title2 + .section_inner{
+            margin-top: 26px;
+        }
+        .section_{{ section.id }} .swiper-button-next,
+        .section_{{ section.id }} .swiper-button-prev {
+            min-width: 40px;
+            min-height: 40px;
+            width:40px;
+            height:40px;
+        }
+    }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Logo Slider",
+  "settings": [
+        {
+            "type": "checkbox",
+            "id": "title2",
+            "label": "Title2",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "title2_text",
+            "label": "Title2",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2",
+            "default": 52,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_desktop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Desktop",
+            "default": 40,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Mobile",
+            "default": 36,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_weight",
+            "label": "Title2 Font Weight",
+            "options": [
+                {
+                    "value": "400",
+                    "label": "Regular"
+                },
+                {
+                    "value": "500",
+                    "label": "Medium"
+                },
+                {
+                    "value": "600",
+                    "label": "Semibold"
+                },
+                {
+                    "value": "700",
+                    "label": "Bold"
+                }
+            ],
+            "default": "500",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+         {
+            "type": "select",
+            "id": "title2_font_align",
+            "label": "Title2 Font Align",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "Right",
+                    "label": "Right"
+                }
+            ],
+            "default": "left",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_family",
+            "label": "Title2 Font Family",
+            "options": [
+                {
+                    "value": "Shatoshi",
+                    "label": "Shatoshi"
+                },
+                {
+                    "value": "Bebas Neue",
+                    "label": "Bebas Nueu"
+                },
+                {
+                    "value": "BDOgrostek",
+                    "label": "BDOgrostek"
+                }
+            ],
+            "default": "Bebas Neue",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "blocks":[
+    {
+        "type": "slider",
+        "name": "Slider",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "logo_img",
+                "label": "Logo"
+            },
+        ]    
+    }
+  ],
+  "presets": [
+    {
+        "name": "Logo Slider",
+        "blocks": [
+            {
+                "type": "slider"
+            },
+            {
+                "type": "slider"
+            },
+            {
+                "type": "slider"
+            },
+        ]
+    }
+  ]
+}
+{% endschema %}

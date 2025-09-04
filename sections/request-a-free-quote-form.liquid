@@ -1,0 +1,477 @@
+
+{{ 'custom-font.css' | asset_url | stylesheet_tag }}
+
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+        <div class="section_inner">
+            <div class="section-content">
+                {% comment %}
+                    Section Title
+                {% endcomment %}
+                {% liquid
+                    assign title2_text = section.settings.title2_text
+                    assign title2_font_size = section.settings.title2_font_size
+                    assign title2_font_size_desktop = section.settings.title2_font_size_desktop
+                    assign title2_font_size_mobile = section.settings.title2_font_size_mobile
+                    assign title2_font_weight = section.settings.title2_font_weight
+                    assign title2_font_family = section.settings.title2_font_family
+                    assign paragraph = section.settings.paragraph
+                %}
+                {% if title2_text != blank %}
+                    <style>
+                        .section_{{ section.id }}  .section-title2{
+                            font-size: {{  title2_font_size}}px;
+                            font-weight: {{ title2_font_weight }};
+                            {% if title2_font_family == 'Bebas Neue' %}
+                                font-family: "Bebas Neue", sans-serif;
+                            {% elsif title2_font_family == 'BDOgrostek' %}
+                                font-family: 'BDOgrostek', sans-serif;
+                            {% else %}
+                                font-family: 'Satoshi', sans-serif;
+                            {% endif %}
+
+                            text-align: {{ section.settings.title2_font_align }};
+                        }
+                        @media only screen and (max-width: 1024px) {
+                            .section_{{ section.id }}  .section-title2{
+                                font-size: {{  title2_font_size_desktop }}px;
+                            }
+                        }
+                        @media only screen and (max-width: 799px) {
+                            .section_{{ section.id }} .section-title2{
+                                font-size: {{ title2_font_size_mobile }}px;
+                            }
+                        }
+                    </style>
+                    <h2 class="section-title2"> {{ title2_text }} </h2>
+                {% endif %}
+
+                {% if paragraph != blank %}
+                    <div class="section-description">
+                        {{ paragraph }}
+                    </div>
+                {% endif %}
+
+                {% form 'contact' %}
+                    {{ form.errors | default_errors }}
+
+                    <div className="full-name">
+                        <label htmlFor="full-name">Full Name and Business Name</label>
+                        <input type="text" name="contact[full_name]" id="full-name" placeholder="Enter your full name and business name">
+                    </div>
+                    <div class="flex-row">
+                        <div className="email">
+                            <label htmlFor="email">Email</label>
+                            <input type="email" name="contact[email]" id="email" placeholder="Enter your Email"/>
+                        </div>
+                        <div className="phone">
+                            <label htmlFor="phone">Phone number</label>
+                            <input type="phone" name="phone[phone]" id="phone" placeholder="Enter Phone"/>
+                        </div>
+                    </div>
+                    <div class="flex-row">
+                        <div className="venue">
+                            <label htmlFor="venue">Type of Venue</label>
+                            <input type="text" name="contact[venue]" id="venue" placeholder="e.g. Boutique Hotel Lobby, Bar Lounge"/>
+                        </div>
+                        <div className="interest">
+                            <label htmlFor="interest">Products of Interest</label>
+                            <input type="text" name="phone[interest]" id="interest" placeholder="e.g. Shuffleboard tables, arcade machines, bar stools"/>
+                        </div>
+                    </div>
+                    <div class="flex-row">
+                        <div className="quantity">
+                            <label htmlFor="quantity">Quantity Estimates</label>
+                            <input type="text" name="contact[quantity]" id="quantity" placeholder="e.g. 10 bar tables, 25 stools"/>
+                        </div>
+                        <div className="delivery_address">
+                            <label htmlFor="delivery_address">Delivery Address with Zip Code</label>
+                            <input type="text" name="phone[delivery_address]" id="delivery_address" placeholder="e.g. 1234 Serenity Village, 12345"/>
+                        </div>
+                    </div>
+                    <div class="flex-row">
+                        <div className="timeline">
+                            <label htmlFor="quantity">Desired Timeline</label>
+                            <input type="text" name="contact[timeline]" id="timeline" placeholder="e.g. Soft opening mid-September"/>
+                        </div>
+                        <div className="delivery_address">
+                            <label htmlFor="delivery_address">Special Installation Needs</label>
+                            <input type="text" name="phone[delivery_address]" id="delivery_address" placeholder="e.g. Stairs, limited access, after-hours"/>
+                        </div>
+                    </div>
+
+                    <div className="submit">
+                        <input type="submit" value="Submit Now" />
+                    </div>
+                {% endform %}
+            </div>           
+        </div>
+    </div>
+</div>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px; 
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section-title2 + .section_inner{
+        margin-top: 36px;
+    }
+    .section_{{ section.id }} .section_inner{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        background: rgba(157,157,157, .09);
+        padding: 60px 100px;
+        border-radius: 20px;
+    }
+    .section_{{ section.id }} .section_inner > div{
+        flex: 1;
+    }
+    .section_{{ section.id }} .section-title2{
+        line-height: 1.225em;
+        color: #000;
+        text-transform: none;
+    }
+    .section_{{ section.id }} .section-content{
+        max-width: {{ section.settings.section_content_width  }}%;
+        width: {{ section.settings.section_content_width  }}%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    /* Form Section */
+    .section_{{ section.id }} .section-description *{
+        text-align: center;
+    }
+    .section_{{ section.id }} form#contact_form{
+        max-width: 875px;
+        margin: 0 auto;
+        width: 100%;
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+    .section_{{ section.id }} form#contact_form  input {
+        display: block;
+        margin-top: 7px;
+        min-height: 56px;
+        border-radius: 7px;
+        border: none;
+        width: 100%;
+        padding: 10px 25px;
+    }
+    .section_{{ section.id }} input[type="submit"] {
+        width: auto !important;
+        border: none;
+        padding: 15px;
+        font-size: 18px;
+        background: #FB5A3E;
+        color: #fff;
+        min-width: 195px;
+        border-radius: 33px !important;
+        cursor: pointer;
+    }
+    .section_{{ section.id }} .flex-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .section_{{ section.id }} .flex-row > div {
+        flex: 1;
+    }
+    .section_{{ section.id }} input::placeholder {
+        font-size: 14px;
+    }
+    /* Form Section End */
+ 
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        .section_{{ section.id }} .section_inner{
+            gap: {{section.settings.section_content_flex_gap_mobile}}px;
+        }
+        .section_{{ section.id }} .section_inner{
+            padding: 50px 30px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+        .section_{{ section.id }}.section-title2 + .section_inner{
+            margin-top: 26px;
+        }
+        .section_{{ section.id }} .section-content{
+            max-width: 100%;
+            flex-basis: 100% !important;
+            width: 100% !important;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+        .section_{{ section.id }} .section_inner{
+            padding: 40px 20px;
+        }
+        .section_{{ section.id }} .flex-row {
+            flex-direction: column;
+        }
+    }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Request A Free Quote Form",
+  "settings": [
+        {
+            "type": "range",
+            "id": "section_image_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Image width",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Content width",
+            "default": 50
+        },
+        {
+            "type": "checkbox",
+            "id": "title2",
+            "label": "Title2",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "title2_text",
+            "label": "Title2",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2",
+            "default": 52,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_desktop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Desktop",
+            "default": 40,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Mobile",
+            "default": 36,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_weight",
+            "label": "Title2 Font Weight",
+            "options": [
+                {
+                    "value": "400",
+                    "label": "Regular"
+                },
+                {
+                    "value": "500",
+                    "label": "Medium"
+                },
+                {
+                    "value": "600",
+                    "label": "Semibold"
+                },
+                {
+                    "value": "700",
+                    "label": "Bold"
+                }
+            ],
+            "default": "500",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+         {
+            "type": "select",
+            "id": "title2_font_align",
+            "label": "Title2 Font Align",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "Right",
+                    "label": "Right"
+                }
+            ],
+            "default": "left",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_family",
+            "label": "Title2 Font Family",
+            "options": [
+                {
+                    "value": "Shatoshi",
+                    "label": "Shatoshi"
+                },
+                {
+                    "value": "Bebas Neue",
+                    "label": "Bebas Nueu"
+                },
+                {
+                    "value": "BDOgrostek",
+                    "label": "BDOgrostek"
+                }
+            ],
+            "default": "Bebas Neue",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "richtext",
+            "id": "paragraph",
+            "label": "Paragraph",
+            "default": "<p> There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour</p>"
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "presets": [
+    {
+        "name": "Request A Free Quote Form",
+    }
+  ]
+}
+{% endschema %}

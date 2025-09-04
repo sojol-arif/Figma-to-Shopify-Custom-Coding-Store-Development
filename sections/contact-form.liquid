@@ -1,0 +1,586 @@
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+        <div class="section_inner">
+            {% style %}
+                {% assign image_first = section.settings.image_first %}
+                {% unless image_first %}
+                    .section_{{ section.id }} .section_inner{
+                        flex-direction: row-reverse !important;
+                    }
+                    @media only screen and (max-width: 799px) {
+                        .section_{{ section.id }} .section_inner{
+                            flex-direction: column !important;
+                        }
+                    }
+                {% endunless %}
+            {% endstyle %}
+            <div class="section-content">
+                {% comment %}
+                    Section Title
+                {% endcomment %}
+                {% liquid
+                    assign title2_text = section.settings.title2_text
+                    assign title2_font_size = section.settings.title2_font_size
+                    assign title2_font_size_desktop = section.settings.title2_font_size_desktop
+                    assign title2_font_size_mobile = section.settings.title2_font_size_mobile
+                    assign title2_font_weight = section.settings.title2_font_weight
+                    assign title2_font_family = section.settings.title2_font_family
+                %}
+                {% if title2_text != blank %}
+                    <style>
+                        .section_{{ section.id }}  .section-title2{
+                            font-size: {{  title2_font_size}}px;
+                            font-weight: {{ title2_font_weight }};
+                            {% if title2_font_family == 'Bebas Neue' %}
+                                font-family: "Bebas Neue", sans-serif;
+                            {% elsif title2_font_family == 'BDOgrostek' %}
+                                font-family: 'BDOgrostek', sans-serif;
+                            {% else %}
+                                font-family: 'Satoshi', sans-serif;
+                            {% endif %}
+
+                            text-align: {{ section.settings.title2_font_align }};
+                        }
+                        @media only screen and (max-width: 1024px) {
+                            .section_{{ section.id }}  .section-title2{
+                                font-size: {{  title2_font_size_desktop }}px;
+                            }
+                        }
+                        @media only screen and (max-width: 799px) {
+                            .section_{{ section.id }} .section-title2{
+                                font-size: {{ title2_font_size_mobile }}px;
+                            }
+                        }
+                    </style>
+                    <h2 class="section-title2"> {{ title2_text }} </h2>
+                {% endif %}
+                {% form 'contact' %}
+                    {{ form.errors | default_errors }}
+
+                    <div className="full-name">
+                        <label htmlFor="full-name">Full name</label>
+                        <input type="text" name="contact[full_name]" id="full-name" placeholder="Enter your full name" />
+                    </div>
+
+                    <div className="email">
+                        <label htmlFor="email">Email</label>
+                        <input type="email" name="contact[email]" id="email" placeholder="Enter your email">
+                    </div>
+
+                    <div className="message">
+                        <label htmlFor="message">Message</label>
+                        <textarea name="contact[body]" id="message" placeholder="Type Your Message"></textarea>
+                    </div>
+
+                    <div className="submit">
+                        <input type="file" id="file-upload" name="contact[uploaded_file]" accept="image/*,.pdf,.doc,.docx" class="contact-form__input">
+                    </div>
+
+                    <div className="submit">
+                        <input type="submit" value="Submit Now" />
+                    </div>
+                {% endform %}
+            </div>
+            <div class="section-image">
+                {% liquid 
+                    assign image = section.settings.conact_image %}
+                {% if image != blank %}
+                    {{ 
+                        image
+                        | image_url: width:'600', height:'687'
+                        | image_tag: fetchpriority: 'height'
+                    }}
+                {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                {% endif %}
+
+
+                {% if section.settings.image_content == true %}
+
+                    <h3 class="form-image-title">{{ section.settings.contact_info_title }} </h3>
+                    <ul>
+                        <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
+                            <path d="M10.7012 2.79321C9.0942 2.79321 7.52332 3.26974 6.18717 4.16252C4.85102 5.05531 3.80962 6.32426 3.19465 7.80891C2.57969 9.29356 2.41879 10.9272 2.7323 12.5033C3.0458 14.0794 3.81963 15.5272 4.95593 16.6635C6.09223 17.7998 7.53997 18.5736 9.11607 18.8871C10.6922 19.2006 12.3258 19.0397 13.8105 18.4247C15.2951 17.8098 16.5641 16.7684 17.4569 15.4322C18.3497 14.0961 18.8262 12.5252 18.8262 10.9182C18.8239 8.76403 17.9671 6.69872 16.4439 5.17548C14.9207 3.65224 12.8554 2.79549 10.7012 2.79321ZM15.0762 11.5432H10.7012C10.5354 11.5432 10.3764 11.4774 10.2592 11.3602C10.142 11.2429 10.0762 11.084 10.0762 10.9182V6.54321C10.0762 6.37745 10.142 6.21848 10.2592 6.10127C10.3764 5.98406 10.5354 5.91821 10.7012 5.91821C10.8669 5.91821 11.0259 5.98406 11.1431 6.10127C11.2603 6.21848 11.3262 6.37745 11.3262 6.54321V10.2932H15.0762C15.2419 10.2932 15.4009 10.3591 15.5181 10.4763C15.6353 10.5935 15.7012 10.7525 15.7012 10.9182C15.7012 11.084 15.6353 11.2429 15.5181 11.3602C15.4009 11.4774 15.2419 11.5432 15.0762 11.5432Z" fill="white"/>
+                            </svg> </span> {{ section.settings.contact_info_time }}
+                                                    </li>
+                        <li><span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                            <path d="M13.4134 10.4459C13.3159 11.1869 12.9519 11.8671 12.3896 12.3595C11.8272 12.8518 11.1048 13.1226 10.3574 13.1212C6.01524 13.1212 2.48243 9.58841 2.48243 5.24623C2.48109 4.49881 2.75187 3.77646 3.24419 3.21409C3.73651 2.65173 4.41671 2.2878 5.15774 2.19029C5.34513 2.16741 5.53489 2.20575 5.6987 2.29958C5.86251 2.39341 5.99158 2.5377 6.06665 2.71091L7.22165 5.28943V5.29599C7.27912 5.42858 7.30285 5.57335 7.29073 5.71735C7.27861 5.86135 7.23101 6.00011 7.15219 6.12123C7.14235 6.13599 7.13196 6.14966 7.12102 6.16334L5.98243 7.51302C6.39204 8.34537 7.26266 9.20834 8.10594 9.61904L9.43704 8.48646C9.45011 8.47547 9.4638 8.46525 9.47805 8.45584C9.59907 8.37512 9.73831 8.32585 9.88316 8.31248C10.028 8.29911 10.1739 8.32207 10.3077 8.37927L10.3148 8.38256L12.8911 9.53701C13.0646 9.61181 13.2093 9.74076 13.3034 9.9046C13.3975 10.0684 13.4361 10.2583 13.4134 10.4459Z" fill="white"/>
+                            </svg></span>
+                             {{ section.settings.contact_info_number }}</li>
+                        <li> <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                            <path d="M12.6855 3.39673H2.18555C2.06951 3.39673 1.95823 3.44282 1.87619 3.52487C1.79414 3.60692 1.74805 3.7182 1.74805 3.83423V11.2717C1.74805 11.5038 1.84023 11.7264 2.00433 11.8904C2.16842 12.0545 2.39098 12.1467 2.62305 12.1467H12.248C12.4801 12.1467 12.7027 12.0545 12.8668 11.8904C13.0309 11.7264 13.123 11.5038 13.123 11.2717V3.83423C13.123 3.7182 13.077 3.60692 12.9949 3.52487C12.9129 3.44282 12.8016 3.39673 12.6855 3.39673ZM5.83375 7.77173L2.62305 10.7145V4.82899L5.83375 7.77173ZM6.48125 8.36509L7.1375 8.96938C7.21821 9.04348 7.32379 9.08459 7.43336 9.08459C7.54293 9.08459 7.6485 9.04348 7.72922 8.96938L8.38547 8.36509L11.5573 11.2717H3.31047L6.48125 8.36509ZM9.03734 7.77173L12.248 4.82845V10.715L9.03734 7.77173Z" fill="white"/>
+                            </svg> </span> {{ section.settings.contact_info_mail }}</li>
+                    </ul>
+                {% endif %}
+            </div>
+
+           
+        </div>
+    </div>
+</div>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px; 
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section-title2 + .section_inner{
+        margin-top: 36px;
+    }
+    .section_{{ section.id }} .section_inner{
+        display: flex;
+        gap: {{ section.settings.section_content_flex_gap }}px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items:center;
+    }
+    .section_{{ section.id }} .section_inner > div{
+        flex: 1;
+    }
+    .section_{{ section.id }} .section-title2{
+        line-height: 1.225em;
+        color: #000;
+        text-transform: none;
+    }
+     .section_{{ section.id }} .section-image{
+        max-width: {{ section.settings.section_image_width  }}%;
+        width: {{ section.settings.section_image_width  }}%;
+        flex-basis: calc({{ section.settings.section_image_width  }}% - {{ section.settings.section_content_flex_gap }}px ) !important;
+    }
+    .section_{{ section.id }} .section-content{
+        max-width: {{ section.settings.section_content_width  }}%;
+        width: {{ section.settings.section_content_width  }}%;
+        flex-basis: calc({{ section.settings.section_content_width  }}% - {{ section.settings.section_content_flex_gap }}px ) !important;
+    }
+    /* Form Section */
+    .section_{{ section.id }} h2 + form#contact_form {
+        margin-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .section_{{ section.id }} form#contact_form input#file-upload {
+        background-color: #F2F2F2;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        cursor: pointer;
+        color: #000;
+    }
+    .section_{{ section.id }} form#contact_form > div > input,
+    .section_{{ section.id }} form#contact_form > div > textarea {
+        display: block;
+        margin-top: 7px;
+        min-height: 56px;
+        border-radius: 7px;
+        border: 1px solid #BCBCBC;
+        width: 100%;
+        padding: 10px 25px;
+    }
+    .section_{{ section.id }} form#contact_form > div > textarea {
+        min-height: 200px
+    }
+    .section_{{ section.id }} .section-image img{
+        border-radius: 20px;
+        width: auto;
+        height: auto;
+        max-height: 560px;
+        object-fit: cover;
+        width: 100%;
+    }
+    .section_{{ section.id }} input[type="submit"] {
+        width: auto !important;
+        border: none;
+        padding: 15px;
+        font-size: 18px;
+        background: #FB5A3E;
+        color: #fff;
+        min-width: 195px;
+        border-radius: 33px !important;
+    }
+    .section_{{ section.id }} input::placeholder,
+    .section_{{ section.id }} textarea::placeholder{
+        font-size: 14px;
+    }
+
+    {% if section.settings.image_content == true %}
+        .section_{{ section.id }} .section-image h3{
+            font-size:36px;
+        }
+        .section_{{ section.id }} .section-image h3.form-image-title {
+            margin-top: 28px;
+        }
+
+        .section_{{ section.id }} .section-image ul {
+            margin-top: 12px;
+        }
+        .section_{{ section.id }} .section-image ul li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 13px;
+        }
+        .section_{{ section.id }} .section-image ul li span.icon {
+            background: #FB5A3E;
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+        }
+        .section_{{ section.id }} .section-image ul li span.icon svg {
+            max-width: 20px;
+        }
+    {% endif %}
+    /* Form Section End */
+ 
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        .section_{{ section.id }} .section_inner{
+            gap: {{section.settings.section_content_flex_gap_mobile}}px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+        .section_{{ section.id }}.section-title2 + .section_inner{
+            margin-top: 26px;
+        }
+        .section_{{ section.id }} .section-image{
+            max-width: 100%;
+            flex-basis: 100% !important;
+            width: 100% !important;
+        }
+        .section_{{ section.id }} .section-content{
+            max-width: 100%;
+            flex-basis: 100% !important;
+            width: 100% !important;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+         {% if section.settings.image_content == true %}
+            .section_{{ section.id }} .section-image h3{
+                font-size:28px;
+            }
+        {% endif %}
+    }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Contact Form Custom",
+  "settings": [
+        {
+            "type": "checkbox",
+            "id": "image_content",
+            "label": "Image Bottom Content",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "contact_info_title",
+            "label": "Contact info Title",
+            "default": "Availability",
+            "visible_if": "{{ section.settings.image_content == true }}"
+        },
+        {
+            "type": "text",
+            "id": "contact_info_time",
+            "label": "Contact info Time",
+            "default": "24-7",
+            "visible_if": "{{ section.settings.image_content == true }}"
+        },
+        {
+            "type": "text",
+            "id": "contact_info_number",
+            "label": "Contact info Number",
+            "default": "702-744-5088",
+            "visible_if": "{{ section.settings.image_content == true }}"
+        },
+        {
+            "type": "text",
+            "id": "contact_info_mail",
+            "label": "Contact info Email",
+            "default": "Support@upperlevelgamerooms.com",
+            "visible_if": "{{ section.settings.image_content == true }}"
+        },
+        {
+            "type": "image_picker",
+            "id": "conact_image",
+            "label": "Contact Image"
+        },
+        {
+            "type": "checkbox",
+            "id": "image_first",
+            "label": "Image First",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "section_image_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Image width",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Content width",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_flex_gap",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Section Content Flex Gap",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_flex_gap_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Section Content Flex Gap Mobile",
+            "default": 30
+        },
+        {
+            "type": "checkbox",
+            "id": "title2",
+            "label": "Title2",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "title2_text",
+            "label": "Title2",
+            "default": "Get in touch today",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2",
+            "default": 52,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_desktop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Desktop",
+            "default": 40,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_font_size_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Title2 Mobile",
+            "default": 36,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_weight",
+            "label": "Title2 Font Weight",
+            "options": [
+                {
+                    "value": "400",
+                    "label": "Regular"
+                },
+                {
+                    "value": "500",
+                    "label": "Medium"
+                },
+                {
+                    "value": "600",
+                    "label": "Semibold"
+                },
+                {
+                    "value": "700",
+                    "label": "Bold"
+                }
+            ],
+            "default": "500",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+         {
+            "type": "select",
+            "id": "title2_font_align",
+            "label": "Title2 Font Align",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "Right",
+                    "label": "Right"
+                }
+            ],
+            "default": "left",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_font_family",
+            "label": "Title2 Font Family",
+            "options": [
+                {
+                    "value": "Shatoshi",
+                    "label": "Shatoshi"
+                },
+                {
+                    "value": "Bebas Neue",
+                    "label": "Bebas Nueu"
+                },
+                {
+                    "value": "BDOgrostek",
+                    "label": "BDOgrostek"
+                }
+            ],
+            "default": "Bebas Neue",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "presets": [
+    {
+        "name": "Contact Form Custom",
+    }
+  ]
+}
+{% endschema %}

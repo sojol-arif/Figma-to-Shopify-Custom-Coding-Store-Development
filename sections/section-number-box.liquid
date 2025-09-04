@@ -1,0 +1,771 @@
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+        {% liquid
+            assign title2_text = section.settings.title2_text
+            assign title2_text_align = section.settings.title2_text_align
+        %}
+        {% if title2_text != blank %}
+            <h2 class="section-title2" style="text-align:{{ title2_text_align }}"> {{ title2_text }} </h2>
+        {% endif %}
+        <div class="section_inner">
+            {% for block in section.blocks %}
+
+                <div class="box-number section-content">
+                    {% liquid
+                        assign number = block.settings.number
+                        assign image = block.settings.image
+                        assign image_checkbox = block.settings.image_checkbox
+                    %}
+                    {% if number != blank %}
+                        {% if block.settings.number_style_ol == true %}
+                            <style>
+                                .section_{{ section.id }} .number-title{
+                                    width: 30px;
+                                    height: 30px;
+                                    background: red;
+                                    color: white;
+                                    border-radius: 50%;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    font-family: 'BDOGrotesk';
+                                    font-weight: 300;
+                                    line-height: 1;
+                                    font-size: 19px;
+                                }
+                            </style>
+                        {% endif %}
+                        <h2 class="number-title"> {{ number }} </h2>
+                    {% endif %}
+
+                    {% if image != blank and image_checkbox == true %}
+                        <style>
+                            .section_{{ section.id }} span.box-icon {
+                                width: 75px;
+                                height: 75px;
+                                background: #2E4452;
+                                border-radius: 50%;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                        </style>
+                        <span class="box-icon">
+                            {{ image | image_url: width: '35x', height: '35x' | image_tag }}
+                        </span>
+                    {% endif %}
+
+                    {% liquid
+                        assign title_h3 = block.settings.title_h3
+                        assign title3 = block.settings.title3
+                        assign title3_font_size = block.settings.title3_font_size
+                        assign title3_font_size_desktop = block.settings.title3_font_size_desktop
+                        assign title3_font_size_mobile = block.settings.title3_font_size_mobile
+                        assign title3_top_spacing_margin = block.settings.title3_top_spacing_margin
+                        assign title_h3_color = block.settings.title_h3_color
+                        assign title3_font_weight = block.settings.title3_font_weight
+                        assign title3_font_family = block.settings.title3_font_family                        
+                    %}
+                    {% if title3 == true %}
+                        <style>
+                            .section_{{ section.id }} .section_inner .section-title_h3{
+                                font-size: {{  title3_font_size}}px;
+                                margin-top: {{ title3_top_spacing_margin }}px;
+                                text-transform: none;
+                                color: {{ title_h3_color }};
+                                font-weight: {{ title3_font_weight }};
+                                {% if title3_font_family == 'Bebas Neue' %}
+                                    font-family: "Bebas Neue", sans-serif;
+                                {% elsif title3_font_family == 'BDOGrotesk'%}
+                                    font-family: 'BDOGrotesk', sans-serif;
+                                {% else %}
+                                    font-family: 'Satoshi', sans-serif;
+                                {% endif %}
+                                text-transform: unset;
+                            }
+                            @media only screen and (max-width: 1024px) {
+                                .section_{{ section.id }} .section_inner .section-title_h3{
+                                    font-size: {{  title3_font_size_desktop }}px;
+                                }
+                            }
+                            @media only screen and (max-width: 799px) {
+                                .section_{{ section.id }} .section_inner .section-title_h3{
+                                    font-size: {{ title3_font_size_mobile }}px;
+                                }
+                            }
+                        </style>
+                        <h3 class="section-title_h3"> {{ title_h3 }} </h3>
+                    {% endif %}
+
+                    {% liquid
+                        assign text = block.settings.text
+                        assign paragraph_font_weight_family = block.settings.paragraph_font_weight_family
+                        assign paragaph_font_weight = block.settings.paragaph_font_weight
+                        assign paragraph_font_family = block.settings.paragraph_font_family
+                        assign paragraph_top_spacing = block.settings.paragraph_top_spacing
+                        assign paragraph_text_align = block.settings.paragraph_text_align
+                        assign paragraph_color = block.settings.paragraph_color
+                        assign paragraph_font_size = block.settings.paragraph_font_size
+                    %}
+                    {% if text != blank %}
+                        <div class="text" style="color: {{ paragraph_color }}; {% if paragraph_font_weight_family == true %} font-size: {{paragraph_font_size }}px; font-family: 
+                                {% if paragraph_font_family == 'BDOGrotesk'%}
+                                    'BDOGrotesk', sans-serif;
+                                {% else %}
+                                    'Inter', sans-serif;
+                                {% endif %}; 
+                                font-weight: {{ paragaph_font_weight }}; margin-top: {{paragraph_top_spacing }}px; text-align: {{ paragraph_text_align }} {% endif %}"> {{ text }} </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px;
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+        {% if section.settings.border_full == true %}
+            border: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section_inner {
+        display: flex;
+        gap: {{ section.settings.box_gap_row }}px {{ section.settings.box_gap_column }}px;
+        flex-wrap: wrap;
+        counter-reset: box; 
+    }
+    .section_{{ section.id }} .section_inner .box-number {
+        border-radius: 11px;
+        color: #FB5A3E;
+        flex-grow: 1;
+        background: {{ section.settings.bg_color_box }};
+        padding: {{  section.settings.box_padding }}px;
+        position: relative;               
+        max-width: calc(25% - {{ section.settings.box_gap_column }}px);
+        {% if section.settings.box_column_three_checkbox == true %}
+            max-width: calc(33.33% - {{ section.settings.box_gap_column }}px);
+        {% endif %}
+
+        {% if section.settings.box_shadow_checkbox == true %}
+            box-shadow: 0 5px 23px 0 rgba(0,0,0, .10);
+        {% endif %}
+        {% if section.settings.box_content_center == true %}
+            display: flex;
+            flex-directiOn: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 23px;
+            padding: 30px;
+        {% endif %}
+    }
+    .section_{{ section.id }} h2{
+        color: inherit;
+        font-size:62px;
+    }
+    .section_{{ section.id }} .section-title2{
+        line-height: 1.225em;
+        color: #000;
+        text-transform: none;
+        text-align: center;
+        margin-bottom: {{  section.settings.title_gap_to_box }}px;
+        font-size: {{ section.settings.title2_text_font_size }}px;
+    }
+    .section_{{ section.id }} .section_inner .box-number p{
+        font-weight: inherit;
+    }
+
+    {% if section.settings.top_count_number_box_with_line == true %}
+        .section_{{ section.id }} .box-number::before {
+            counter-increment: box;
+            content: counter(box);
+            position: absolute;
+            top: -64px;
+            width: 35px;
+            height: 35px;
+            background: #FB5A3E;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .section_{{ section.id }} .box-number:not(:last-child)::after {
+            position: absolute;
+            top: -49px;
+            height: 2px;
+            background: #000;
+            width: 79%;
+            content: "";
+            left: 62%;
+        }
+    {%  endif %}
+
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+        }
+         .section_{{ section.id }} h2{
+            font-size: 45px;
+        }
+        .section_{{ section.id }} .section_inner .box-number {
+            max-width: calc(50% - {{ section.settings.box_gap_column | divided_by: 2 }}px);
+        }
+        .section_{{ section.id }} .section-title2{
+            margin-bottom: {{  section.settings.title_gap_to_box_desktop }}px;
+        }
+        {% if section.settings.top_count_number_box_with_line == true %}
+            .section_{{ section.id }} .box-number::before,
+            .section_{{ section.id }} .box-number:not(:last-child)::after {
+                display: none;
+            }
+        {%  endif %}
+        .section_{{ section.id }} .section-title2{
+            font-size: {{ section.settings.title2_text_font_size_desktop }}px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} h2{
+            font-size: 40px;
+        }
+        .section_{{ section.id }} .section-title2{
+            margin-bottom: 20px;
+        }
+        .section_{{ section.id }} .section-title2{
+            margin-bottom: {{  section.settings.title_gap_to_box_mobile }}px;
+        }
+        .section_{{ section.id }} .section-title2{
+            font-size: {{ section.settings.title2_text_font_size_mobile }}px;
+        }
+    }
+    @media only screen and (max-width: 480px) {        
+        .section_{{ section.id }} .section_inner .box-number {
+            max-width: 100%;
+        }
+    }
+{% endstyle %}
+
+
+{% schema %}
+{
+  "name": "Section Image Text",
+  "settings": [
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "checkbox",
+            "id": "title2",
+            "label": "Title2",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "title2_text",
+            "label": "Title2",
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "select",
+            "id": "title2_text_align",
+            "label": "Title Text Align",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ],
+            "default": "center"
+        },
+        {
+            "type": "range",
+            "id": "title2_text_font_size",
+            "label": "Title2 Text Font Size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "default": 62,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_text_font_size_desktop",
+            "label": "Title2 Text Font Size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "default": 52,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "range",
+            "id": "title2_text_font_size_mobile",
+            "label": "Title2 Text Font Size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "default": 45,
+            "visible_if": "{{ section.settings.title2 == true }}"
+        },
+        {
+            "type": "checkbox",
+            "id": "box_column_three_checkbox",
+            "label": "Box Column Three Checkbox",
+            "default": false
+        },
+        {
+            "type": "color",
+            "id": "bg_color_box",
+            "label": "Box Background Color",
+            "default": "#EFEFEF"
+        },
+        {
+            "type": "checkbox",
+            "id": "box_shadow_checkbox",
+            "label": "Box Shadow Checkbox",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "box_gap_row",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Box Gap Row",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "box_gap_column",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Box Gap Column",
+            "default": 20
+        },
+        {
+            "type": "range",
+            "id": "box_padding",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Box Padding",
+            "default": 24
+        },
+        {
+            "type": "checkbox",
+            "id": "box_content_center",
+            "label": "Box Content Center",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "title_gap_to_box",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Title Gap to Box",
+            "default": 30
+        },
+                {
+            "type": "range",
+            "id": "title_gap_to_box_desktop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Title Gap to Box Desktop",
+            "default": 30
+        },
+        {
+            "type": "range",
+            "id": "title_gap_to_box_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Title Gap to Box Mobile",
+            "default": 30
+        },
+        {
+            "type": "checkbox",
+            "id": "top_count_number_box_with_line",
+            "label": "Top Count Number Box With Line",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "border_full",
+            "label": "Border Full",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 100
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 100
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 300,
+            "step": 5,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "blocks":[
+    {
+        "type": "box",
+        "name": "Number Box",
+        "settings": [
+            {
+                "type": "text",
+                "id": "number",
+                "label": "Number",
+                "default": "01"
+            },
+            {
+                "type": "checkbox",
+                "id": "number_style_ol",
+                "label":  "Number Style 2 Ol",
+                "default": false
+            },
+            {
+                "type": "checkbox",
+                "id": "image_checkbox",
+                "label": "Image Checkbox",
+                "default": false
+            },
+            {
+                "type": "image_picker",
+                "id": "image",
+                "label": "Image",
+                "visible_if": "{{  block.settings.image_checkbox == true }}"
+            },
+            {
+                "type": "checkbox",
+                "id": "title3",
+                "label": "Title H3 Show",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "title_h3",
+                "label": "Title H3",
+                "default": "Section Title H3",
+                "visible_if": "{{  block.settings.title3 == true }}"
+            },
+            {
+                "type": "color",
+                "id": "title_h3_color",
+                "label": "Title H3 Color",
+                "default": "#3A3A3A",
+                "visible_if": "{{  block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3",
+                "default": 52,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_desktop",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Desktop",
+                "default": 40,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_mobile",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Mobile",
+                "default": 36,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_top_spacing_margin",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Title3 Top Spacing Margin",
+                "default": 10,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_weight",
+                "label": "Title3 Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "600",
+                        "label": "Semibold"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "400",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_family",
+                "label": "Title3 Font Family",
+                "options": [
+                    {
+                        "value": "Shatoshi",
+                        "label": "Shatoshi"
+                    },
+                    {
+                        "value": "Bebas Neue",
+                        "label": "Bebas Nueu"
+                    },
+                    {
+                        "value": "BDOGrotesk",
+                        "label": "BDOGrotesk"
+                    }
+                ],
+                "default": "BDOGrotesk",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "richtext",
+                "id": "text",
+                "label": "Text",
+                "default": "<p> Section Description Text </p>"
+            },
+            {
+                "type": "color",
+                "id": "paragraph_color",
+                "label": "Paragraph Color",
+                "default": "#FB5A3E",
+            },
+            {
+                "type": "checkbox",
+                "id": "paragraph_font_weight_family",
+                "label": "Pragraph font Weight and Family",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "paragaph_font_weight",
+                "label": "Title3 Font Weight",
+                "options": [
+                    {
+                        "value": "300",
+                        "label": "light"
+                    },
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "medium"
+                    },
+                ],
+                "default": "300",
+                "visible_if": "{{ block.settings.paragraph_font_weight_family == true }}"
+            },
+            {
+                "type": "select",
+                "id": "paragraph_font_family",
+                "label": "Paragraph Font Family",
+                "options": [
+                    {
+                        "value": "BDOGrotesk",
+                        "label": "BDOGrotesk"
+                    },
+                    {
+                        "value": "Inter",
+                        "label": "Inter"
+                    }
+                ],
+                "default": "BDOGrotesk",
+                "visible_if": "{{ block.settings.paragraph_font_weight_family == true }}"
+            },
+            {
+                "type": "select",
+                "id": "paragraph_text_align",
+                "label": "Paragraph Text Align",
+                "options": [
+                    {
+                        "value": "left",
+                        "label": "Left"
+                    },
+                    {
+                        "value": "center",
+                        "label": "Center"
+                    },
+                    {
+                        "value": "right",
+                        "label": "Right"
+                    }
+                ],
+                "default": "left",
+                "visible_if": "{{ block.settings.paragraph_font_weight_family == true }}"
+            },
+            {
+                "type": "range",
+                "id": "paragraph_font_size",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Paragraph Font Size",
+                "default": 18,
+                "visible_if": "{{ block.settings.paragraph_font_weight_family == true }}"
+            },
+            {
+                "type": "range",
+                "id": "paragraph_top_spacing",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Paragraph Top Spacing",
+                "default": 10,
+                "visible_if": "{{ block.settings.paragraph_font_weight_family == true }}"
+            },
+        ]    
+    }
+  ],
+  "presets": [
+    {
+        "name": "Section Box",
+        "blocks": [
+            {
+                "type": "box"
+            }
+        ]
+    }
+  ]
+}
+{% endschema %}

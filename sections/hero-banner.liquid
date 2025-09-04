@@ -1,0 +1,268 @@
+{% liquid
+  assign title = section.settings.title
+  assign title_margin_right = section.settings.title_margin_right
+  assign title_margin_left = section.settings.title_margin_left
+  assign subtitle = section.settings.subtitle
+  assign image_small = section.settings.hero_small_image
+  assign hero_small_image_width = section.settings.hero_small_image_width
+  assign hero_small_image_margin_bottom = section.settings.hero_small_image_margin_bottom
+%}
+
+<div class="hero-banner_{{ section.id }} custom-font" id="{{ section.id }}" style="background-image: url('{{ section.settings.hero_banner | image_url: width: '1440px', height: '687px' }}'); background-repeat: no-repeat; background-size: cover; background-position: center; ">
+    <div class="hero-container">
+        <div class="hero-banner_inner">
+            <div class="hero_content">
+                {% if title !=blank %}
+                    {% render 'hero-title', title: title, title_margin_right: title_margin_right, title_margin_left: title_margin_left  %}
+                {% endif %}
+                {% if subtitle !=blank  %}
+                    <div class="subtitle">
+                        {{ subtitle }}
+                    </div>
+                {% endif %}
+            </div>
+            {% if image_small !=blank %}
+                <div class="hero-small-img">
+                    <style>
+                        @media only screen and (max-width: 799px){
+                            .hero-banner_{{ section.id }} .hero-small-img img{
+                                margin-bottom: -30px !important;
+                            }
+                        }
+                    </style>
+                    {% capture style %}
+                        margin-bottom: -{{  hero_small_image_margin_bottom  }}px;
+                    {% endcapture %}
+                    {{ 
+                        image_small
+                        | image_url: width: '1480', height: '720'
+                        | image_tag: fetchpriority: 'height', style: style
+                    }}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% style %}
+    .hero-banner_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        min-height: {{ section.settings.hero_banner_min_height }}px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .hero-banner_{{ section.id }} *{
+        color: #fff;
+    }
+    .hero-banner_{{ section.id }} .hero_content{
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 40px;
+        padding-right: 40px;
+    } 
+    .hero-banner_{{ section.id }} h1{
+        text-align: center;
+        font-size: 82px;
+        font-weight: 400;
+        font-family: "Bebas Neue", sans-serif;
+        {% if section.settings.title_text_transform_none == true %}
+            text-transform: none;
+        {% endif %}
+    }
+    .hero-banner_{{ section.id }} .subtitle{
+        text-align: center;
+    }
+    .hero-banner_{{ section.id }} .hero-small-img{
+        display: flex;
+        justify-content: center;
+        padding: 0 40px;
+        padding-top: {{ section.settings.padding_top_img }}px;
+    }
+    .hero-banner_{{ section.id }} .hero-small-img img{
+        text-align: center;
+        width: {{ hero_small_image_width }}px;
+        max-width: 100%;
+        z-index:1;
+    }
+    @media only screen and (max-width: 1400px) {
+        .hero-banner_{{ section.id }}{
+            padding-top: {{ section.settings.padding_top | divided_by: 1.25 }}px;
+            padding-bottom: {{ section.settings.padding_bottom | divided_by: 1.25 }}px;
+        }
+        .hero-banner_{{ section.id }} h1{
+            font-size: 70px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .hero-banner_{{ section.id }}{
+            padding-top: {{ section.settings.padding_top | divided_by: 1.5 }}px;
+            padding-bottom: {{ section.settings.padding_bottom | divided_by: 1.5 }}px;
+            min-height: 350px;
+        }
+        .hero-banner_{{ section.id }} h1{
+            font-size: 60px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .hero-banner_{{ section.id }}{
+            padding-top: {{ section.settings.padding_top | divided_by: 1.8 }}px;
+            padding-bottom: {{ section.settings.padding_bottom | divided_by: 1.8 }}px;
+            min-height: 260px;
+        }
+        .hero-banner_{{ section.id }} h1{
+            font-size: 50px;
+        }
+        .hero-banner_{{ section.id }} .subtitle{
+            font-size: 16px
+        }
+        .hero-banner_{{ section.id }} .hero_content{
+            padding: 0 20px;
+        }
+        .hero-banner_{{ section.id }} .hero-small-img{
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .hero-banner_{{ section.id }} .hero-small-img{
+            padding-top: {{ section.settings.padding_top_img_mobile }}px;
+        }
+    }
+    @media only screen and (max-width: 480px) {
+        .hero-banner_{{ section.id }} h1{
+            font-size: 40px;
+        }
+    }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+        "type": "image_picker",
+        "id": "hero_banner",
+        "label": "Hero Banner Image"
+    },
+    {
+        "type": "text",
+        "id": "title",
+        "label": "Section Title",
+        "default": "About Us"
+    },
+    {
+        "type": "range",
+        "id": "title_margin_left",
+        "min": -200,
+        "max": 0,
+        "step": 2,
+        "unit": "px",
+        "label": "Title Margin Left",
+        "default": 0 
+    },
+    {
+        "type": "range",
+        "id": "title_margin_right",
+        "min": -200,
+        "max": 0,
+        "step": 2,
+        "unit": "px",
+        "label": "Title Margin Right",
+        "default": 0 
+    },
+    {
+        "type": "checkbox",
+        "id": "title_text_transform_none",
+        "label": "Title Text Transform None",
+        "default": false
+    },
+    {
+        "type": "richtext",
+        "id": "subtitle",
+        "label": "Section Sub Title",
+        "default": "<p>t was popularised in the 1960s with the release of Letraset sheets containing</p>"
+    },
+    {
+        "type": "image_picker",
+        "id": "hero_small_image",
+        "label": "Hero Small Image" 
+    },
+    {
+       "type": "range",
+        "id": "hero_small_image_width",
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "unit": "px",
+        "label": "Hero Small Image Width",
+        "default": 1000 
+    },
+    {
+       "type": "range",
+        "id": "hero_banner_min_height",
+        "min": 0,
+        "max": 520,
+        "step": 10,
+        "unit": "px",
+        "label": "Hero Banner Minimum Height",
+        "default": 520 
+    },
+    {
+       "type": "range",
+        "id": "hero_small_image_margin_bottom",
+        "min": 0,
+        "max": 200,
+        "step": 2,
+        "unit": "px",
+        "label": "Hero Small Image Margin Bottom",
+        "default": 0 
+    },
+    {
+      "type": "range",
+      "id": "padding_top_img",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Top Spacing",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "padding_top_img_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Image Top Spacing Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 100
+    },
+  ],
+  "presets": [
+    {
+        "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

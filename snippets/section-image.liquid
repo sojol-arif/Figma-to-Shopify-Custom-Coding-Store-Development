@@ -1,0 +1,51 @@
+<div class="section-image image-{{ section.id }}" style="gap: {{ gap_between_image_text }}px">
+    <div class="section-image-box" style="border-radius: {{  image_box_border_radius }}px; {% if image_box_height %} max-height:{{ image_box_max_height }}px{% endif %};
+        {% if image_box_bg_checkbox == true %} background-color: rgba(157,157,157, .09) {% endif %}">
+        {% if image != blank %}
+            {% capture style %}
+              object-fit: {{ object_fit_image }};
+              margin-bottom: {{  image_bottom_margin  }}px;
+              width: {{ image_width }}px;
+              height: {{ image_height }}px;
+            {% endcapture %}
+            {{ 
+                image
+                | image_url: width: '1920', height: '1569'
+                | image_tag: fetchpriority: 'height', style: style
+            }}
+        {% else %}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+    </div>
+    
+    {% if title3 == true %}
+        <style>
+            .section_{{ section.id }} .image-{{ section.id }} .section-title_h3{
+                font-size: {{  title3_font_size}}px;
+                font-weight: {{ title3_font_weight }};
+                {% if title3_font_family == 'Bebas Neue' %}
+                    font-family: "Bebas Neue", sans-serif !important;
+                {% else %}
+                    font-family: 'Satoshi', sans-serif !important;
+                {% endif %}
+                margin-top: {{ title3_top_spacing_margin }}px;
+                text-transform: none;
+            }
+            @media only screen and (max-width: 1024px) {
+                .section_{{ section.id }} .image-{{ section.id }} .section-title_h3{
+                    font-size: {{  title3_font_size_desktop }}px;
+                }
+            }
+            @media only screen and (max-width: 799px) {
+                .section_{{ section.id }} .image-{{ section.id }} .section-title_h3{
+                    font-size: {{ title3_font_size_mobile }}px;
+                }
+            }
+        </style>
+        <h3 class="section-title_h3" style="font-weight: {{  font_weight }};"> {{ title_h3 }} </h3>
+    {% endif %}
+    
+    {% if image_description == true %}
+        <div class="image-description"> {{ image_description_text  }} </div>
+    {% endif %}
+</div>

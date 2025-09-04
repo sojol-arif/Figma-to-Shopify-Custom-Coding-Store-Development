@@ -1,0 +1,713 @@
+{% comment %}
+  ** FAQs Section - static **
+{% endcomment %}
+
+{{ 'custom-font.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign id = section.id 
+  assign enable_tags = section.settings.enable_tags 
+  assign question_preset = section.settings.question_preset 
+  assign answer_preset = section.settings.answer_preset 
+  assign question_color = section.settings.color_scheme.settings.scheme_heading
+  assign answer_color = section.settings.color_scheme.settings.scheme_text
+
+  assign top_heading = section.settings.top_heading
+  assign top_heading_preset = section.settings.top_heading_preset
+  assign top_heading_alignment = section.settings.top_heading_alignment
+  
+  assign content = section.settings.content
+
+  assign button_label = section.settings.button_label
+  assign button_style = section.settings.button_style
+  assign link = section.settings.link
+  assign alignment = section.settings.alignment
+-%}
+{% comment %}Spacing{% endcomment %}
+{%- liquid
+  assign padding_top = section.settings.padding_top 
+  assign padding_bottom = section.settings.padding_bottom 
+  assign padding_left = section.settings.padding_left 
+  assign padding_right = section.settings.padding_right 
+  assign margin_top = section.settings.margin_top 
+  assign margin_bottom = section.settings.margin_bottom 
+  assign padding_top_m = section.settings.padding_top_m 
+  assign padding_bottom_m = section.settings.padding_bottom_m 
+  assign padding_left_m = section.settings.padding_left_m 
+  assign padding_right_m = section.settings.padding_right_m 
+  assign margin_top_m = section.settings.margin_top_m 
+  assign margin_bottom_m = section.settings.margin_bottom_m 
+-%}
+{% comment %}General{% endcomment %}
+{%- liquid
+  assign width = section.settings.width 
+  assign section_bg = section.settings.color_scheme.settings.scheme_background
+  if section.settings.color_scheme.settings.scheme_background_gradient != empty
+    assign section_bg = section.settings.color_scheme.settings.scheme_background_gradient
+  endif
+  assign animation = section.settings.animation | default: 'none' 
+-%}
+{% comment %}Advanced{% endcomment %}
+{%- liquid
+  assign css_class = section.settings.css_class 
+  assign show_gutter = section.settings.show_gutter
+  assign custom_css = section.settings.custom_css 
+-%}
+
+{% style %}
+  #shopify-section-{{ id }} {
+    padding-top: {{ padding_top }}px;
+    padding-bottom: {{ padding_bottom }}px;
+    padding-left:{{ padding_left }}px;
+    padding-right:{{ padding_right }}px;
+    background: transparent;
+    margin-top: {{ section.settings.section_top_minus_margin }}px;
+    margin-bottom: {{ margin_bottom }}px;
+    {% if width == 'wide' %}
+      width: 100%;
+    {% endif %}
+    @media screen and (max-width:798px){
+      margin-top: 0;
+    }
+    
+  }
+  .faq__item .faq__item-symbol.symbol2{
+    display: none !important;
+  }
+  .faq__item.tab--open .faq__item-symbol {
+    display: none !important;
+  }
+  .faq__item.tab--open .faq__item-symbol.symbol2 {
+    display: inline-flex !important;
+  }
+
+  .title.faq__item-question {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Satoshi', sans-serif;
+    text-transform: none;
+  }
+
+  .faq-section .faq__block-faq .faq__item .faq__item-question{
+    justify-content: flex-start;
+  }
+  .faq-section .faq__block-faq .faq__item .faq__item-question .faq__item-symbol {
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    min-width: 50px;
+    max-width: 50px;
+    background: #FB5A3E;
+    margin-left: auto;
+  }
+  .faq-section .faq__block-faq .faq__item .faq__item-answer {
+    padding: 0 !important;
+    max-width: calc( 100% - 80px)
+  }
+
+  .faq-section .faq__block-faq .faq__item .faq__item-answer p{
+    font-size: 18px;
+    font-weight: 300;
+    font-family: 'BDOGrotesk', sans-serif;
+    color: #3A3A3A;
+  }
+  .faq-section .faq__block-faq{
+    background: #f5f5f5;
+  }
+  .faq-section .faq__block-faq:has(.tab--open){
+    background: #fff;
+  }
+  .faq-section .faq__block-faq {
+    padding: 25px 30px 25px 25px;
+  }
+  .faq-section .faq__block-faq:not(:last-child) {
+    border-bottom: 1px solid rgba(0,0,0, .2);
+  }
+  .faq-section .faq__block-faq:first-child {
+    border-top: none;
+  }
+
+  @media screen and (max-width:798px){
+    #shopify-section-{{ id }} {
+      padding-top: {{ padding_top_m }}px;
+      padding-bottom: {{ padding_bottom_m }}px;
+      padding-left:{{ padding_left_m }}px;
+      padding-right:{{ padding_right_m }}px;
+      margin-top: {{ margin_top_m }}px;
+      margin-bottom: {{ margin_bottom_m }}px;
+    }
+    .faq-section .faq__block-faq .faq__item .faq__item-answer p{
+      font-size: 16px;
+    }
+    .title.faq__item-question {
+      font-size: 20px;
+    }
+    .faq-section .faq__block-faq .faq__item .faq__item-question .faq__item-symbol svg {
+      max-width: 15px;
+    }
+    .faq-section .faq__block-faq .faq__item .faq__item-question .faq__item-symbol {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        max-width: 40px
+    }
+  }
+  {% render 'css-loop',
+    css: custom_css,
+    id: id
+  %}
+{% endstyle %}
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'faq' -%}
+        {
+          "@type": "Question",
+          "name": "{{ block.settings.question | escape }}",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "{{ block.settings.answer | strip_html }}"
+          }
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+{% comment %} HTML markup {% endcomment %}
+<section class="section {{ css_class }} {% if show_gutter == false %} has-no-side-gutter {% else %} has-gutter-enabled {% endif %} is-width-{{ width }} scheme_color-{{section.settings.color_scheme}}" {% if animation != "none" %}data-scroll-class="{{ animation }}"{% endif %}>
+  
+  {% if enable_tags == true %}
+    <div class="container">
+      <div class="faq__tags">
+        {% for block in section.blocks %}
+          {% if block.type == 'heading' %}
+            <a class="faq__tags-tag" data-tag="{{ block.settings.heading | append: block.id | handleize}}" href="#{{ block.settings.heading | handleize | append:block.id }}">
+              <h6 class="title">{{ block.settings.heading }}</h6>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+  
+  
+  
+  <div class="container has-limit has-no-side-gutter">
+    {% for block in section.blocks %}
+      {% if block.type == 'heading' %}
+        {% if current_heading %}
+          </div>
+          </div>
+        {% endif %}
+        {% assign current_heading = block.settings.heading|append:block.id %}
+          <div class="faq__block-main column  text-center one-whole"
+            id="{{ current_heading |handleize }}"
+            data-heading="{{ current_heading |handleize }}">
+            <h3 class="faq__block-title is-h3">
+              {{ block.settings.heading }}
+              <span class="faq__block-title-symbol"></span>
+            </h3>
+            <div class="faq__block-main__questions {% unless block.settings.expand_heading %} expand {% endunless %}">
+      {% elsif block.type == 'faq' %}
+        <div class="faq__block-faq column one-whole"
+            data-heading="{{ current_heading |handleize }}">
+            <div class="faq__item">
+                <h6 class="title faq__item-question {{ question_preset }}">
+                  <span class="s-no">{{ forloop.index }}</span>
+                  {{ block.settings.question }}
+                  <span class="faq__item-symbol">
+                    {% render 'icon-faq-minus' %}
+                  </span>
+                  <span class="faq__item-symbol symbol2">
+                    {% render 'icon-faq-plus' %}
+                  </span>
+                </h6>
+                <section  class="faq__item-answer {{ answer_preset }}">
+                    {{ block.settings.answer |replace:'[BR]','<br/>' }}
+                    {% if block.settings.image and block.settings.image != blank %}
+                    <div class="is-relative">
+                        {% render 'image-element', image: block.settings.image, alt: block.settings.image.alt, back_to_basics: true %}
+                    </div>   
+                    {% endif %}
+                </section>
+            </div>
+          </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% comment %} JavaScript {% endcomment %}
+<script
+  type="application/json"
+  data-section-id="{{ id }}"
+  data-section-data >
+  {
+    "enable_tags":{{ enable_tags | json }}
+  }
+</script>
+<script data-theme-editor-load-script src="{{ 'z__jsFAQ.js' | asset_url }}" defer></script>
+
+
+{% schema %}
+{
+  "name": "FAQ Custom",
+  "class":"jsFAQ faq-section",
+  "settings": [
+    {
+        "type": "range",
+        "id": "section_top_minus_margin",
+        "min": -100,
+        "max": 0,
+        "step": 1,
+        "unit": "px",
+        "label": "Section Top Margin Minus",
+        "default": -60
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "top_heading",
+      "label": "Top Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "top_heading_preset",
+      "label": "Top Heading Preset",
+      "options": [
+        {
+          "value": "is-h1",
+          "label": "H1"
+        },
+        {
+          "value": "is-h2",
+          "label": "H2"
+        },
+        {
+          "value": "is-h3",
+          "label": "H3"
+        },
+        {
+          "value": "is-h4",
+          "label": "H4"
+        },
+        {
+          "value": "is-h5",
+          "label": "H5"
+        },
+        {
+          "value": "is-h6",
+          "label": "H6"
+        },
+        {
+          "value": "is-text",
+          "label": "Regular"
+        },
+        {
+          "value": "is-text-small",
+          "label": "Small"
+        }
+      ],
+      "default": "is-h1"
+    },
+    {
+      "type": "select",
+      "id": "top_heading_alignment",
+      "label": "Top Heading Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_tags",
+      "label": "Enable Question Tags"
+    },
+    {
+      "type": "header",
+      "content": "Presets"
+    },
+    {
+      "type": "select",
+      "id": "question_preset",
+      "label": "Question",
+      "options": [
+        {
+          "value": "is-h1",
+          "label": "H1"
+        },
+        {
+          "value": "is-h2",
+          "label": "H2"
+        },
+        {
+          "value": "is-h3",
+          "label": "H3"
+        },
+        {
+          "value": "is-h4",
+          "label": "H4"
+        },
+        {
+          "value": "is-h5",
+          "label": "H5"
+        },
+        {
+          "value": "is-h6",
+          "label": "H6"
+        },
+        {
+          "value": "is-text",
+          "label": "Regular"
+        },
+        {
+          "value": "is-text-small",
+          "label": "Small"
+        }
+      ],
+      "default": "is-h4"
+    },
+    {
+      "type": "select",
+      "id": "answer_preset",
+      "label": "Answer",
+      "options": [
+        {
+          "value": "is-h1",
+          "label": "H1"
+        },
+        {
+          "value": "is-h2",
+          "label": "H2"
+        },
+        {
+          "value": "is-h3",
+          "label": "H3"
+        },
+        {
+          "value": "is-h4",
+          "label": "H4"
+        },
+        {
+          "value": "is-h5",
+          "label": "H5"
+        },
+        {
+          "value": "is-h6",
+          "label": "H6"
+        },
+        {
+          "value": "is-text",
+          "label": "Regular"
+        },
+        {
+          "value": "is-text-small",
+          "label": "Small"
+        }
+      ],
+      "default": "is-text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gutter",
+      "label": "Show gutter",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "button--primary",
+          "label": "Primary"
+        },
+        {
+          "value": "button--secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "button--link-style",
+          "label": "Link style"
+        }
+      ],
+      "default": "button--primary"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Button Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width",
+      "default": "standard",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "wide",
+          "label": "Wide"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing Desktop"
+    },
+    {
+      "type": "number",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_left",
+      "label": "Left spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_right",
+      "label": "Right spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_top",
+      "label": "Top Gutter",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom",
+      "label": "Bottom Gutter",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Spacing Mobile"
+    },
+    {
+      "type": "number",
+      "id": "padding_top_m",
+      "label": "Top spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_bottom_m",
+      "label": "Bottom spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_left_m",
+      "label": "Left spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "padding_right_m",
+      "label": "Right spacing",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_top_m",
+      "label": "Top Gutter",
+      "default": 0
+    },
+    {
+      "type": "number",
+      "id": "margin_bottom_m",
+      "label": "Bottom Gutter",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Animation",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fadeIn",
+          "label": "Fade in"
+        },
+        {
+          "value": "fadeInDown",
+          "label": "Fade in down"
+        },
+        {
+          "value": "fadeInLeft",
+          "label": "Fade in left"
+        },
+        {
+          "value": "fadeInRight",
+          "label": "Fade in right"
+        },
+        {
+          "value": "slideInLeft",
+          "label": "Slide in left"
+        },
+        {
+          "value": "slideInRight",
+          "label": "Slide in right"
+        },
+        {
+          "value": "zoomIn",
+          "label": "Zoom in"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Advanced"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS Class"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Faq",
+      "type": "faq",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "info":"Use [BR] for line breaks"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image For Answer"
+        }
+      ]
+    },
+    {
+      "name": "Heading",
+      "type": "heading",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "expand_heading",
+          "label": "Expand Heading"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        }
+      ]
+    }
+  ],
+  "presets":[{
+      "name":"FAQ Custom",
+      "category":"FAQ"
+  }]
+}
+{% endschema %}

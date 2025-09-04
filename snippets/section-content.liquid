@@ -1,0 +1,151 @@
+<div class="section-content content_{{ section.id }}" style="justify-content:{{ align_items_content }}; {% if align_items_content_align_checkbox == true %} 
+    align-items: {{ align_items_content_align }} {% endif %}">
+    <style>
+        .section_{{ section.id }} .content_{{ section.id }} {
+            gap: {{ title_description_gap }}px
+        }
+        {% if title2_font_size < 45  %}
+            .section_{{ section.id }} h2,
+            .section_{{ section.id }} .content_{{ section.id }} .section-title2{
+                line-height: 1.09 !important;
+            }
+        {% endif %}
+        {% if ol_ul_strong_p_satoshi == true %}
+            .section_{{ section.id }} .content_{{ section.id }} ol strong,
+            .section_{{ section.id }} .content_{{ section.id }} ul strong{
+                font-family: 'Satoshi', sans-serif;
+            }
+        {% endif %}
+    }
+    </style>
+    <div class="section_title_hd" style="flex-direction:{% if number_top_or_left == 'row' %} row;gap:10px{% else %}column;gap:18px  {% endif %};  
+        {% if section.settings.float_img_with_content == true %} margin-bottom: {{ title_description_gap }}px;{% endif %}">
+        {% if number == true %}
+            <h2 class="number-title"> {{ box_number }} </h2>
+        {% endif %}
+
+        {% if title != blank %}
+            <h2 class="section-title"> {{ title }} </h2>
+        {% endif %}
+
+        {% if title2_text != blank %}
+            <style>
+                .section_{{ section.id }} .content_{{ section.id }} .section-title2{
+                    font-size: {{  title2_font_size}}px;
+                    font-weight: {{ title2_font_weight }};
+                    {% if title2_font_family == 'Bebas Neue' %}
+                        font-family: "Bebas Neue", sans-serif;
+                    {% else %}
+                        font-family: 'Satoshi', sans-serif;
+                    {% endif %}
+
+                    {% if title2_margin_top != blank %}
+                        margin-top: {{ title2_margin_top }}px;
+                    {% endif %}
+                }
+                @media only screen and (max-width: 1024px) {
+                    .section_{{ section.id }} .content_{{ section.id }} .section-title2{
+                        font-size: {{  title2_font_size_desktop }}px;
+                        {% if title2_margin_top_desktop != blank %}
+                            margin-top: {{ title2_margin_top_desktop }}px;
+                        {% endif %}
+                    }
+                }
+                @media only screen and (max-width: 799px) {
+                    .section_{{ section.id }} .content_{{ section.id }} .section-title2{
+                        font-size: {{ title2_font_size_mobile }}px;
+                        {% if title2_margin_top_mobile != blank %}
+                            margin-top: {{ title2_margin_top_mobile }}px;
+                        {% endif %}
+                    }
+                }
+            </style>
+            <h2 class="section-title2"> {{ title2_text }} </h2>
+        {% endif %}
+
+        {% if title3 == true %}
+            <style>
+                .section_{{ section.id }} .content_{{ section.id }} .section-title_h3{
+                    font-size: {{  title3_font_size}}px;
+                    font-weight: {{ title3_font_weight }};
+                    {% if title3_font_family == 'Bebas Neue' %}
+                        font-family: "Bebas Neue", sans-serif;
+                    {% elsif title3_font_family == 'BDOgrostek' %}
+                        font-family: 'BDOGrotesk', sans-serif;
+                    {% else %}
+                        font-family: 'Satoshi', sans-serif;
+                    {% endif %}
+                    margin-top: {{ title3_top_spacing_margin }}px;
+                    text-transform: none;
+                }
+                @media only screen and (max-width: 1024px) {
+                    .section_{{ section.id }} .content_{{ section.id }} .section-title_h3{
+                        font-size: {{  title3_font_size_desktop }}px;
+                    }
+                }
+                @media only screen and (max-width: 799px) {
+                    .section_{{ section.id }} .content_{{ section.id }} .section-title_h3{
+                        font-size: {{ title3_font_size_mobile }}px;
+                    }
+                }
+            </style>
+            <h3 class="section-title_h3"> {{ title_h3 }} </h3>
+        {% endif %}
+    </div>
+    {% if paragraph != blank %}
+        <style>
+            {% if paragraph_font_size_checkbox == true %} 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description p{
+                    font-size: {{ paragraph_font_size }}px;
+                }
+            {% endif %}
+            {% if description_heading_font_family == 'Satoshi' %}
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h3, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6,
+                 .section_{{ section.id }} .content_{{ section.id }} .section-description h3 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6 strong{
+                    font-family: 'Satoshi', sans-serif;
+                    text-transform: none;
+                }
+            {% elsif description_heading_font_family == 'BDOgrostek' %}
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h3, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6,
+                 .section_{{ section.id }} .content_{{ section.id }} .section-description h3 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6 strong{
+                    font-family: 'BDOGrotesk', sans-serif;
+                    text-transform: none;
+                }
+                .section_{{ section.id }} .content_{{ section.id }} .section-description ol strong,
+                .section_{{ section.id }} .content_{{ section.id }} .section-description ul strong {
+                    font-weight: 500 !important;
+                }
+            {% else %}
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h3, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6,
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h3 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h4 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h5 strong, 
+                .section_{{ section.id }} .content_{{ section.id }} .section-description h6 strong{
+                    font-family: "Bebas Neue", sans-serif
+                }
+            {% endif %}
+            .section_{{ section.id }} .content_{{ section.id }} ol li:not(:last-child),
+            .section_{{ section.id }} .content_{{ section.id }} ul li:not(:last-child) {
+                margin-bottom: {{ content_list_gap }}px !important;
+            }
+        </style>
+        <div class="section-description"  style="max-width: {% if paragraph_width_checkbox == true %}{{ paragraph_width }}px {% endif %};">
+            {{ paragraph }}
+        </div>
+    {% endif %}
+</div>

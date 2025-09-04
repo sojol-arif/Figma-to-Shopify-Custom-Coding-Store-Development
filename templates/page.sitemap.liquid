@@ -1,0 +1,373 @@
+{% layout 'theme' %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+  #template-page-sitemap {
+    background: #fff !important;
+    overflow: hidden;
+    padding: 50px;
+  }
+  .sitemap-container {
+      width: 100%;
+  }
+  .block_sitemap {
+      border-radius: 10px;
+      padding: 25px 20px;
+      background-color: #F5F5F5;
+      margin-bottom: 19px;
+  }
+  .sitemap-container ul {
+    list-style-type: none;
+    margin-left: 0px;
+    margin-bottom: 0px;
+  }
+  .sitemap-container ul li {
+    background: #fff;
+    margin-bottom: 10px;
+    border-radius: 11px;
+    padding: 12px;
+    padding-left: 50px;
+    position: relative;
+  }
+  .sitemap-container ul li::before {
+    width: 12px;
+    height: 12px;
+    content: "";
+    border-radius: 50%;
+    background: #2E4452;
+    color: #fff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .sitemap-container ul li a{
+    font-size: 18px;
+  }
+    .showMoreBtn {
+        margin-left: auto;
+        margin-right: auto;
+        min-width: 195px;
+        font-size: 18px;
+        text-align: center;
+        background: #FB5A3E;
+        min-height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 33px;
+        color: #fff;
+        margin-top: 20px;
+        border: none;
+        font-size: 18px;
+    }
+    .block_sitemap > h2 {
+      font-family: 'Bebas Neue';
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 400;
+  }
+  /* Accordion Item Code */
+    .accordion-container {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .accordion-header {
+        text-align: center;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .accordion-header h1 {
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .accordion-header p {
+        opacity: 0.9;
+        font-size: 1.1rem;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #e0e0e0;
+        transition: all 0.3s ease;
+    }
+
+    .accordion-item:last-child {
+        border-bottom: none;
+    }
+
+    .accordion-button {
+        width: 100%;
+        background: none;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .accordion-icon {
+        width: 24px;
+        height: 24px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        position: relative;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+        margin-left: 15px;
+    }
+
+    .accordion-icon::before,
+    .accordion-icon::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: currentColor;
+        transition: all 0.3s ease;
+    }
+
+    .accordion-icon::before {
+        width: 10px;
+        height: 2px;
+    }
+
+    .accordion-icon::after {
+        width: 2px;
+        height: 10px;
+    }
+
+    .accordion-button.active .accordion-icon::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+        opacity: 0;
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow-y: scroll;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accordion-content.active{
+        max-height: 1000px;
+    }
+
+    .accordion-body h3 {
+        color: #333;
+        margin-bottom: 12px;
+        font-size: 1.2rem;
+    }
+
+    .accordion-body {
+        padding-right: 12px;
+    }
+
+    .accordion-body ul {
+        margin: 15px 0;
+        padding-left: 20px;
+    }
+
+    .accordion-body li {
+        margin: 8px 0;
+    }
+
+    .accordion-body strong {
+        color: #667eea;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .accordion-container {
+            margin: 10px;
+        }
+
+        .accordion-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .accordion-button {
+            padding: 20px 20px;
+            font-size: 1rem;
+        }
+
+        .accordion-body {
+            padding: 25px 20px;
+        }
+    }
+
+    /* Animation for smooth reveal */
+    .accordion-item {
+        animation: slideIn 0.5s ease forwards;
+    }
+
+    .accordion-item:nth-child(2) { animation-delay: 0.1s; }
+    .accordion-item:nth-child(3) { animation-delay: 0.2s; }
+    .accordion-item:nth-child(4) { animation-delay: 0.3s; }
+    .accordion-item:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+  /* Accordion Item Code CSS End */
+</style>
+
+<div class="sitemap-container custom-font">
+    <div class="accordion-container">
+
+        <div class="accordion-item block_sitemap">
+            <button class="accordion-button" data-target="content1">
+                <h2>Products ({{ collections.all.products_count }})</h2>
+                <div class="accordion-icon"></div>
+            </button>
+            <div class="accordion-content" id="content1">
+                <div class="accordion-body">
+                    <ul class="sitemap_list">
+                      {% paginate collections.all.products by 1000 %}
+                        {% for product in collections.all.products %}
+                          <li><a href="{{ product.url }}">{{ product.title }}</a></li>
+                        {% else %}
+                          <li>No products found.</li>
+                        {% endfor %}
+                      {% endpaginate %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item block_sitemap">
+            <button class="accordion-button" data-target="content2">
+                <h2>Collections</h2>
+                <div class="accordion-icon"></div>
+            </button>
+            <div class="accordion-content" id="content2">
+                <div class="accordion-body">
+                    <ul class="sitemap_list">
+                      {% for collection in collections %}
+                        {% unless collection.handle == 'all' %}
+                          <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+                        {% endunless %}
+                      {% else %}
+                        <li>No collections found.</li>
+                      {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item block_sitemap">
+            <button class="accordion-button" data-target="content3">
+                <h2>Pages</h2>
+                <div class="accordion-icon"></div>
+            </button>
+            <div class="accordion-content" id="content3">
+                <div class="accordion-body">
+                    <ul class="sitemap_list">
+                      {% for page in pages %}
+                        <li><a href="{{ page.url }}">{{ page.title }}</a></li>
+                      {% else %}
+                        <li>No pages found.</li>
+                      {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item block_sitemap">
+            <button class="accordion-button" data-target="content4">
+                <h2>Blog</h2>
+                <div class="accordion-icon"></div>
+            </button>
+            <div class="accordion-content" id="content4">
+                <div class="accordion-body">
+                    <ul class="sitemap_list">
+                      {% assign blog = blogs['game-room-guide'] %}
+                      {% if blog.articles_count > 0 %}
+                        {% for article in blog.articles %}
+                          <li><a href="{{ article.url }}">{{ article.title }}</a></li>
+                        {% endfor %}
+                      {% else %}
+                        <li>No articles found in this blog.</li>
+                      {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+   // Accordion Code only
+    document.addEventListener('DOMContentLoaded', function() {
+        const accordionButtons = document.querySelectorAll('.accordion-button');
+        
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const targetContent = document.getElementById(targetId);
+                const isActive = this.classList.contains('active');
+                
+                // Close all accordion items
+                accordionButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    const contentId = btn.getAttribute('data-target');
+                    const content = document.getElementById(contentId);
+                    content.classList.remove('active');
+                });
+                
+                // If the clicked item wasn't active, open it
+                if (!isActive) {
+                    this.classList.add('active');
+                    targetContent.classList.add('active');
+                }
+            });
+        });
+
+        // Optional: Open first accordion item by default
+        // accordionButtons[0].click();
+        
+        // Add keyboard navigation
+        accordionButtons.forEach((button, index) => {
+            button.addEventListener('keydown', function(e) {
+                switch(e.key) {
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        const nextIndex = (index + 1) % accordionButtons.length;
+                        accordionButtons[nextIndex].focus();
+                        break;
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        const prevIndex = index === 0 ? accordionButtons.length - 1 : index - 1;
+                        accordionButtons[prevIndex].focus();
+                        break;
+                    case 'Enter':
+                    case ' ':
+                        e.preventDefault();
+                        button.click();
+                        break;
+                }
+            });
+        });
+    });
+</script>

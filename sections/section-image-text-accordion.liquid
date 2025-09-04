@@ -1,0 +1,1509 @@
+<div class="section_{{ section.id }} custom-font" id="{{ section.id }}">
+    <div class="section-container">
+
+        <!-- Accordion Start -->
+        <div class="collapse-container">
+            <div class="collapse-header" onclick="toggleCollapse(this)">
+                {% if section.settings.section_top_title == true %}
+                    <div class="section_top_title">
+                        <h2> {{ section.settings.section_top_heading  }} </h2>
+                    </div>
+                {% endif %}
+                <span class="collapse-arrow {% if section.settings.collapse_show == true %} active {% endif %}">
+                    <span>
+                        {% render 'icon-faq-minus' %}
+                    </span>
+                    <span>
+                        {% render 'icon-faq-plus' %}
+                    </span>
+                </span>
+            </div>
+            <div class="collapse-content {% if section.settings.collapse_show == true %} active {% endif %}">
+                <div class="collapse-body">
+                    <div class="section_inner">
+                        {% for block in section.blocks %}
+                            
+                            {% assign image_first = section.settings.image_first %}
+                            {% unless image_first %}
+                                {% style %}
+                                    .section_{{ section.id }} .section_inner{
+                                        flex-direction: row-reverse !important;
+                                    }
+                                    @media only screen and (max-width: 799px) {
+                                        .section_{{ section.id }} .section_inner{
+                                            flex-direction: column !important;
+                                        }
+                                    }
+                                {% endstyle %}
+                            {% endunless %}
+
+                            {% comment %}
+                            Capture Image 
+                            {% endcomment %}
+                            {% liquid
+                                assign image = block.settings.section_image
+                                assign image_description = block.settings.image_description
+                                assign image_description_text = block.settings.image_description_text
+                                assign font_weight = block.settings.font_weight
+                                assign image_bottom_margin = block.settings.image_bottom_margin
+                                assign gap_between_image_text = block.settings.gap_between_image_text
+                                assign image_box_max_height = block.settings.image_box_max_height
+                                assign image_box_border_radius = block.settings.image_box_border_radius
+                                assign image_box_height = block.settings.image_box_height
+                                assign object_fit_image = block.settings.object_fit_image
+                                assign image_box_bg_checkbox = block.settings.image_box_bg_checkbox
+                                assign image_height = block.settings.image_height
+                                assign image_width = block.settings.image_width
+                                assign title_h3 = block.settings.title_h3
+                                assign title3 = block.settings.title3
+                                assign title3_font_size = block.settings.title3_font_size
+                                assign title3_font_size_desktop = block.settings.title3_font_size_desktop
+                                assign title3_font_size_mobile = block.settings.title3_font_size_mobile
+                                assign title3_font_weight = block.settings.title3_font_weight
+                                assign title3_font_family = block.settings.title3_font_family
+                                
+                            %}
+                            {%- capture image -%}
+                                {% render 'section-image', 
+                                    image: image,
+                                    font_weight: font_weight,
+                                    image_description: image_description,
+                                    image_description_text: image_description_text,
+                                    image_bottom_margin: image_bottom_margin,
+                                    gap_between_image_text: gap_between_image_text,
+                                    image_box_max_height: image_box_max_height,
+                                    image_box_border_radius: image_box_border_radius,
+                                    image_box_height: image_box_height,
+                                    object_fit_image: object_fit_image,
+                                    image_box_bg_checkbox: image_box_bg_checkbox,
+                                    image_width: image_width,
+                                    image_height: image_height,
+                                    title_h3: title_h3,
+                                    title3: title3,
+                                    title3_font_size: title3_font_size,
+                                    title3_font_size_desktop: title3_font_size_desktop,
+                                    title3_font_size_mobile: title3_font_size_mobile,
+                                    title3_font_weight: title3_font_weight,
+                                    title3_font_family: title3_font_family,
+                                %}
+                            {%- endcapture %}
+
+                            {% comment %}
+                            Capture Content
+                            {% endcomment %}
+                            {% liquid
+                                assign description_heading_font_family = block.settings.description_heading_font_family
+                                assign title = block.settings.title
+                                assign title2 = block.settings.title2
+                                assign title2_text = block.settings.title2_text
+                                assign title2_font_size = block.settings.title2_font_size
+                                assign title2_font_size_desktop = block.settings.title2_font_size_desktop
+                                assign title2_font_size_mobile = block.settings.title2_font_size_mobile
+                                assign title2_font_weight = block.settings.title2_font_weight
+                                assign title2_font_family = block.settings.title2_font_family
+                                assign titl2_margin_top_checkbox = block.settings.titl2_margin_top_checkbox
+                                assign title2_margin_top = block.settings.title2_margin_top
+                                assign title2_margin_top_desktop = block.settings.title2_margin_top_desktop
+                                assign title2_margin_top_mobile = block.settings.title2_margin_top_mobile
+                                assign align_items_content = block.settings.align_items_content
+                                assign align_items_content_align = block.settings.align_items_content_align
+                                assign align_items_content_align_checkbox = block.settings.align_items_content_align_checkbox
+                                assign title_description_gap = block.settings.title_description_gap 
+                                assign paragraph = block.settings.paragraph
+                                assign box_number = block.settings.box_number
+                                assign number = block.settings.number
+                                assign number_top_or_left = block.settings.number_top_or_left
+                                assign title_h3 = block.settings.title_h3
+                                assign title3 = block.settings.title3
+                                assign title3_font_size = block.settings.title3_font_size
+                                assign title3_font_size_desktop = block.settings.title3_font_size_desktop
+                                assign title3_font_size_mobile = block.settings.title3_font_size_mobile
+                                assign title3_font_weight = block.settings.title3_font_weight
+                                assign title3_font_family = block.settings.title3_font_family
+                                assign title3_top_spacing_margin = block.settings.title3_top_spacing_margin
+                                assign titl3_margin_top_checkbox_minus = block.settings.titl3_margin_top_checkbox_minus
+                                assign ol_ul_strong_p_satoshi = block.settings.ol_ul_strong_p_satoshi
+                                assign paragraph_width_checkbox = block.settings.paragraph_width_checkbox
+                                assign paragraph_width = block.settings.paragraph_width
+                                assign content_list_gap = block.settings.content_list_gap
+                                assign paragraph_font_size_checkbox = block.settings.paragraph_font_size_checkbox
+                                assign paragraph_font_size = block.settings.paragraph_font_size
+                            %}
+                            {%- capture content -%}
+                                {% if title != blank or paragraph != blank or title2_text != blank or title_h3 != blank %}
+                                    {% render 'section-content'
+                                        description_heading_font_family: description_heading_font_family, 
+                                        title:title,
+                                        title2: title2,
+                                        title2_text: title2_text,
+                                        title2_font_weight: title2_font_weight,
+                                        title2_font_family: title2_font_family,
+                                        align_items_content: align_items_content,
+                                        align_items_content_align: align_items_content_align,
+                                        align_items_content_align_checkbox: align_items_content_align_checkbox,
+                                        title_description_gap: title_description_gap,
+                                        titl2_margin_top_checkbox: titl2_margin_top_checkbox,
+                                        title2_margin_top: title2_margin_top,
+                                        title2_margin_top_desktop: title2_margin_top_desktop,
+                                        title2_margin_top_mobile: title2_margin_top_mobile,
+                                        paragraph: paragraph,
+                                        box_number: box_number,
+                                        number: number,
+                                        number_top_or_left: number_top_or_left,
+                                        title_h3: title_h3,
+                                        title3: title3,
+                                        title2_font_size: title2_font_size,
+                                        title2_font_size_desktop: title2_font_size_desktop,
+                                        title2_font_size_mobile: title2_font_size_mobile,
+                                        title3_font_size: title3_font_size,
+                                        title3_font_size_desktop: title3_font_size_desktop,
+                                        title3_font_size_mobile: title3_font_size_mobile,
+                                        title3_font_weight: title3_font_weight,
+                                        title3_font_family: title3_font_family,
+                                        title3_top_spacing_margin: title3_top_spacing_margin,
+                                        titl3_margin_top_checkbox_minus: titl3_margin_top_checkbox_minus,
+                                        ol_ul_strong_p_satoshi: ol_ul_strong_p_satoshi,
+                                        paragraph_width_checkbox: paragraph_width_checkbox,
+                                        paragraph_width: paragraph_width,
+                                        content_list_gap: content_list_gap,
+                                        paragraph_font_size_checkbox: paragraph_font_size_checkbox,
+                                        paragraph_font_size: paragraph_font_size
+                                    %}
+                                {% endif %}
+                            {%- endcapture %}
+
+                            {% case block.type %}
+                                {% when 'image' %}
+                                    {{ image }}
+                                {% when 'content' %}
+                                    {{ content }}
+                            {% endcase %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Accordion End -->
+    </div>
+</div>
+
+
+{% style %}
+    .section_{{ section.id }}{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        padding-left: 80px;
+        padding-right: 80px;
+        {% if section.settings.border_bottom == true %}
+            border-bottom: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+
+        {% if section.settings.border_top == true %}
+            border-top: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+        {% if section.settings.border_full == true %}
+            border: 1px solid rgba(0, 0, 0, .4);
+        {% endif %}
+
+        background-color: {{ section.settings.section_bg_color }} !important;
+    }
+    .section_{{ section.id }} .section-container{
+        max-width: {{ section.settings.section_container}}px;
+        margin: 0 auto;
+    }
+    .section_{{ section.id }} .section_top_title + .section_inner{
+        margin-top: 36px;
+    }
+    .section_{{ section.id }} .section-image{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    .section_{{ section.id }} .section-image img{
+        border-radius: 20px;
+        width: auto;
+        height: auto;
+    }
+    .section_{{ section.id }} .number-title{
+        line-height: .822 !important;
+    }
+    .section_{{ section.id }} .section-image h3{
+        font-size: 24px;
+        text-transform: capitalize;
+        font-family: 'Satoshi', sans-serif;
+    }
+    .section_{{ section.id }} h3{
+        font-size: 36px;
+    }
+    .section_{{ section.id }} h4{
+        font-size: 24px;
+    }
+    .section_{{ section.id }} h5{
+        font-size: 22px;
+    }
+    .section_{{ section.id }} h6{
+        font-size: 20px;
+    }
+    .section_{{ section.id }} .section_inner{
+        display: flex;
+        gap: {{ section.settings.section_content_flex_gap }}px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .section_{{ section.id }} .section_inner > div{
+        flex: 1;
+    }
+    .section_{{ section.id }} .section-content{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        {% if section.settings.section_content_with_padding == true %}
+            padding: 40px 30px;
+            background: rgba(0, 86, 143, .09);
+            border-radius: 20px;
+        {% endif %}
+    }
+    .section_{{ section.id }} .section-image{
+        max-width: {{ section.settings.section_image_width  }}%;
+        width: {{ section.settings.section_image_width  }}%;
+        flex-basis: calc({{ section.settings.section_image_width  }}% - {{ section.settings.section_content_flex_gap }}px ) !important;
+        height: 100%;
+    }
+    .section-image-box {
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-start;
+        border: 20px;
+        min-height: 100%
+    }
+    .section_{{ section.id }} .section-content{
+        max-width: {{ section.settings.section_content_width  }}%;
+        width: {{ section.settings.section_content_width  }}%;
+        flex-basis: calc({{ section.settings.section_content_width  }}% - {{ section.settings.section_content_flex_gap }}px ) !important;
+    }
+    {% if section.settings.float_img_with_content == true %}
+        @media screen and (min-width: 800px){
+            .section_{{ section.id }} .section_inner{
+                display: block;
+            }
+            .section_{{ section.id }} .section-content{
+                max-width: none;
+                width: unset;
+                display: block;
+            }
+            .section_{{ section.id }} .section-image{
+                max-width: none;
+                {% if section.settings.float_left == true %}
+                  float: left;
+                  padding: 0 4% .5% 0;
+                {% else %}
+                  float: right;
+                  padding: 0 0 .5% 4%;
+                {% endif %}
+            }
+        }
+        @media screen and (max-width: 799px){
+            .section_{{ section.id }} .section_title_hd{
+                margin-bottom: 0 !important;
+            }
+        }
+    {% endif %}
+    .section_{{ section.id }} .section-content h2, 
+    .section_{{ section.id }} .section_top_title h2{
+        font-size: {{ section.settings.section_top_title_font_size }}px;
+        line-height: 1.225;
+        color: #000;
+        text-align: {{ section.settings.section_top_heading_align }};
+        font-weight: {{ section.settings.section_top_title_font_weight }};
+        {% if section.settings.section_top_title_font_family == 'Bebas Neue' %}
+            font-family: "Bebas Neue", sans-serif;
+        {% elsif section.settings.section_top_title_font_family == 'BDOgrostek' %}
+            font-family: 'BDOGrotesk', sans-serif;
+        {% else %}
+            font-family: 'Satoshi', sans-serif;
+        {% endif %}
+        overflow: hidden;
+    }
+    .section_{{ section.id }} .section-content .section-title2{
+        line-height: 1.225em;
+        color: #000;
+        text-transform: none;
+    }
+    .section_{{ section.id }} .section-description p{
+        font-size: 18px;
+        font-weight: light;
+        color: #3A3A3A;
+    }
+    .section_{{ section.id }} .section-description p{
+        font-size: 18px;
+        color: #3A3A3A;
+    }
+    .section_{{ section.id }} .section-content .number-title{
+        color: #FB5A3E !important;
+    }
+    .section_{{ section.id }} .section_title_hd:has(.number-title){
+        display:flex;
+    }
+    .section_{{ section.id }} h2 + p,
+    .section_{{ section.id }} h3 + p,
+    .section_{{ section.id }} h4 + p,
+    .section_{{ section.id }} h5 + p,
+    .section_{{ section.id }} h6 + p,
+    .section_{{ section.id }} h2 + ul,
+    .section_{{ section.id }} h3 + ul,
+    .section_{{ section.id }} h4 + ul,
+    .section_{{ section.id }} h5 + ul,
+    .section_{{ section.id }} h6 + ul{
+        margin-top: 10px;
+    }
+    .section_{{ section.id }} h2 + ol,
+    .section_{{ section.id }} h3 + ol,
+    .section_{{ section.id }} h4 + ol,
+    .section_{{ section.id }} h5 + ol,
+    .section_{{ section.id }} h6 + ol{
+        margin-top: 15px;
+    }
+    .section_{{ section.id }} h2 + img,
+    .section_{{ section.id }} h3 + img,
+    .section_{{ section.id }} h4 + img,
+    .section_{{ section.id }} h5 + img,
+    .section_{{ section.id }} h6 + img{
+        margin-top: 10px;
+    }
+    .section_{{ section.id }} .section-description p + h2,
+    .section_{{ section.id }} .section-description p + h3,
+    .section_{{ section.id }} .section-description p + h4,
+    .section_{{ section.id }} .section-description p + h5,
+    .section_{{ section.id }} .section-description p + h6,
+    .section_{{ section.id }} .section-description ol + h2,
+    .section_{{ section.id }} .section-description ol + h3,
+    .section_{{ section.id }} .section-description ol + h4,
+    .section_{{ section.id }} .section-description ol + h5,
+    .section_{{ section.id }} .section-description ol + h6,
+    .section_{{ section.id }} .section-description ul + h2,
+    .section_{{ section.id }} .section-description ul + h3,
+    .section_{{ section.id }} .section-description ul + h4,
+    .section_{{ section.id }} .section-description ul + h5,
+    .section_{{ section.id }} .section-description ul + h6{ 
+        margin-top: 28px;
+    }
+
+    /* CSS style Accordion */
+    .collapse-header {
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .collapse-arrow {
+        font-size: 18px;
+        transition: transform 0.3s ease;
+        width: 40px;
+        height: 40px;
+        background: #FB5A3E;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        span{
+            transition: transform 0.3s ease;
+        }
+    }
+
+    .collapse-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.3s ease;
+    }
+
+    .section_{{ section.id }} .collapse-content.active {
+        max-height: 2000px;
+        margin-top: {{ section.settings.collapse_title_content_gap }}px;
+        opacity: 1;
+    }
+
+    .collapse-arrow.active span {
+        transform: rotate(180deg);
+    }
+
+    .collapse-arrow * {
+        line-height: 1;
+    }
+
+
+    .section_{{ section.id }} .collapse-arrow.active span:first-child{
+        display:flex
+    }
+    .section_{{ section.id }} .collapse-arrow.active span:last-child{
+        display:none;
+    }
+    .section_{{ section.id }} .collapse-arrow span:first-child{
+        display:none;
+    }
+    .section_{{ section.id }} .collapse-arrow span:last-child{
+        display:flex;
+    }
+
+    /* CSS Style Accordion End */
+    @media only screen and (max-width: 1400px) {
+        .section_{{ section.id }}{
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    @media only screen and (max-width: 1024px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_desktop}}px;
+            padding-bottom: {{section.settings.padding_bottom_desktop}}px;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        .section_{{ section.id }} .section_inner{
+            gap: {{section.settings.section_content_flex_gap_mobile}}px;
+        }
+        .section_{{ section.id }} .section-content h2,
+        .section_{{ section.id }} .section_top_title h2{
+            font-size: {{ section.settings.section_top_title_size_desktop }}px;
+        }
+        .section_{{ section.id }} .section-image h3{
+            font-size: 20px;
+        }
+        .section_{{ section.id }} .section_top_title + .section_inner{
+            margin-top: 30px;
+        }
+        .section_{{ section.id }} h2{
+            font-size: 45px;
+        }
+        .section_{{ section.id }} h3{
+            font-size: 30px;
+        }
+    }
+    @media only screen and (max-width: 798px) {
+        .section_{{ section.id }}{
+            padding-top: {{section.settings.padding_top_mobile}}px;
+            padding-bottom: {{section.settings.padding_bottom_mobile}}px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        .section_{{ section.id }} .section_inner{
+            flex-direction: column;
+            align-items: center;
+        }
+        .section_{{ section.id }} .section-image{
+            max-width: 100%;
+            flex-basis: 100% !important;
+            width: 100% !important;
+        }
+        .section_{{ section.id }} .section-content{
+            max-width: 100%;
+            flex-basis: 100% !important;
+            width: 100% !important;
+            {% if section.settings.section_content_with_padding == true %}
+                padding: 30px 20px;
+                background: rgba(0, 86, 143, .09);
+            {% endif %}
+        }
+        .section_{{ section.id }} h3{
+            font-size: 26px;
+        }
+        .section_{{ section.id }} h4{
+            font-size: 20px;
+        }
+        .section_{{ section.id }} .section-content h2,
+        .section_{{ section.id }} .section_top_title h2{
+            font-size: {{ section.settings.section_top_title_size_mobile }}px;
+            line-height: 1;
+        }
+        .section_{{ section.id }} .section-content p{
+            font-size: 16px;
+        }
+        .section_{{ section.id }} .section_top_title + .section_inner{
+            margin-top: 26px;
+        }
+        /* Section Image --> H6 Font-Fmaily 'satoshi' */
+        .section_{{ section.id }} .section-description h6{
+            font-family: 'Satoshi', sans-serif;
+            font-size: 20px;
+        }
+        {% if section.settings.float_img_with_content == true %}
+            .section_{{ section.id }} .section-image{
+                padding: 0%;
+            }
+        {% endif %}
+    }
+    @media only screen and (max-width: 480px) {
+        .section_{{ section.id }} .section-content h2,
+        .section_{{ section.id }} .section_top_title h2{
+            font-size: 42px;
+        }
+    }
+{% endstyle %}
+
+<script>
+    function toggleCollapse(header) {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.collapse-arrow');
+        
+        // Toggle active class
+        content.classList.toggle('active');
+        arrow.classList.toggle('active');
+    }
+</script>
+
+
+{% schema %}
+{
+  "name": "Image Text Accordion",
+  "settings": [
+        {
+            "type": "checkbox",
+            "id": "collapse_show",
+            "label": "Collapse Show",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "collapse_title_content_gap",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "unit": "px",
+            "label": "Collapse Title Content Gap",
+            "default": 20,
+        },
+        {
+            "type": "checkbox",
+            "id": "float_img_with_content",
+            "label": "Float Image With Content",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "float_left",
+            "label": "Float Left Image",
+            "default": false,
+            "visible_if": "{{ section.settings.float_img_with_content == true }}"
+        },
+        {
+            "type": "text",
+            "id": "section_bg_color",
+            "label": "Section Bakground Color",
+        },
+        {
+            "type": "checkbox",
+            "id": "section_top_title",
+            "label": "Section Top Title",
+            "default": false
+        },
+        {
+            "type": "text",
+            "id": "section_top_heading",
+            "label": "Section Top Heading",
+            "default": "Section Heading Top",
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "select",
+            "id": "section_top_heading_align",
+            "label": "Text Align",
+            "options": [
+                {
+                    "value": "left",
+                    "label": "Left"
+                },
+                {
+                    "value": "center",
+                    "label": "Center"
+                },
+                {
+                    "value": "right",
+                    "label": "Right"
+                }
+            ],
+            "default": "left",
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_top_title_font_size",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Top Title Desktop",
+            "default": 40,
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_top_title_size_desktop",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Top Title Desktop",
+            "default": 40,
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "range",
+            "id": "section_top_title_size_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Font Size Top Title Mobile",
+            "default": 36,
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "select",
+            "id": "section_top_title_font_weight",
+            "label": "Section Top Title Font Weight",
+            "options": [
+                {
+                    "value": "400",
+                    "label": "Regular"
+                },
+                {
+                    "value": "500",
+                    "label": "Medium"
+                },
+                {
+                    "value": "600",
+                    "label": "Semibold"
+                },
+                {
+                    "value": "700",
+                    "label": "Bold"
+                }
+            ],
+            "default": "500",
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "select",
+            "id": "section_top_title_font_family",
+            "label": "Section Top Title Font Family",
+            "options": [
+                {
+                    "value": "Shatoshi",
+                    "label": "Shatoshi"
+                },
+                {
+                    "value": "Bebas Neue",
+                    "label": "Bebas Nueu"
+                },
+                {
+                    "value": "BDOgrostek",
+                    "label": "BDOgrostek"
+                }
+            ],
+            "default": "Bebas Neue",
+            "visible_if": "{{ section.settings.section_top_title == true }}"
+        },
+        {
+            "type": "checkbox",
+            "id": "image_first",
+            "label": "Image First",
+            "default": true
+        },
+        {
+            "type": "range",
+            "id": "section_image_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Image width",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_width",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Section Content width",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_container",
+            "min": 0,
+            "max": 1600,
+            "step": 20,
+            "unit": "px",
+            "label": "Section Container",
+            "default": 1280
+        },
+        {
+            "type": "range",
+            "id": "section_content_flex_gap",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Section Content Flex Gap",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "section_content_flex_gap_mobile",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "px",
+            "label": "Section Content Flex Gap Mobile",
+            "default": 30
+        },
+        {
+            "type": "checkbox",
+            "id": "section_content_with_padding",
+            "label": "Section Content Padding",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "border_top",
+            "label": "Border Top",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "border_bottom",
+            "label": "Border Bottom",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "border_full",
+            "label": "Border Full",
+            "default": false
+        },
+        {
+            "type": "range",
+            "id": "padding_top",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom",
+            "default": 90
+        },
+        {
+            "type": "range",
+            "id": "padding_top_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_desktop",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Desktop",
+            "default": 60
+        },
+        {
+            "type": "range",
+            "id": "padding_top_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Top Mobile",
+            "default": 50
+        },
+        {
+            "type": "range",
+            "id": "padding_bottom_mobile",
+            "min": 0,
+            "max": 200,
+            "step": 2,
+            "unit": "px",
+            "label": "Padding Bottom Mobile",
+            "default": 50
+        }
+  ],
+  "blocks":[
+    {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "section_image",
+                "label": "Section Banner Image"
+            },
+            {
+                "type": "range",
+                "id": "image_width",
+                "min": 0,
+                "max": 1300,
+                "step": 25,
+                "unit": "px",
+                "label": "Image Width",
+                "default": 550
+            },
+            {
+                "type": "range",
+                "id": "image_height",
+                "min": 0,
+                "max": 600,
+                "step": 10,
+                "unit": "px",
+                "label": "Image Height",
+                "default": 370
+            },
+            {
+                "type": "range",
+                "id": "image_box_border_radius",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Image Box Border Radius",
+                "default": 20
+            },
+            {
+                "type": "checkbox",
+                "id": "image_box_height",
+                "label": "Image Box Heigh",
+                "default": false
+            },
+            {
+                "type": "range",
+                "id": "image_box_max_height",
+                "min": 0,
+                "max": 500,
+                "step": 5,
+                "unit": "px",
+                "label": "Image Box Max Height",
+                "default": 400,
+                "visible_if": "{{ block.settings.image_box_height == true }}"
+            },
+            {
+                "type": "select",
+                "id": "object_fit_image",
+                "label": "Object Fit Image",
+                "options": [
+                    {
+                        "label": "Cover",
+                        "value": "cover",
+                    },
+                    {
+                        "label": "Contain",
+                        "value": "contain",
+                    },
+                    {
+                        "label": "Fill",
+                        "value": "fill",
+                    }
+                ],
+                "default": "fill"
+            },
+            {
+                "type": "checkbox",
+                "id": "image_box_bg_checkbox",
+                "label": "Image Box Background Color Checkbox",
+                "default": false
+            },
+            {
+                "type": "range",
+                "id": "image_bottom_margin",
+                "min": 0,
+                "max": 70,
+                "step": 1,
+                "unit": "px",
+                "label": "Image Bottom Margin",
+                "default": 0
+            },
+            {
+                "type": "range",
+                "id": "gap_between_image_text",
+                "min": 0,
+                "max": 70,
+                "step": 1,
+                "unit": "px",
+                "label": "Gap Between Image Text",
+                "default": 5,
+                "visible_if": "{{ block.settings.image_title == true or block.settings.image_description == true }}"
+            },
+            {
+                "type": "header",
+                "content": "Image Title and Description"
+            },
+            {
+                "type": "checkbox",
+                "id": "title3",
+                "label": "Title H3 Show",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "title_h3",
+                "label": "Title H3",
+                "default": "Section Title H3",
+                "visible_if": "{{  block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3",
+                "default": 52,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_desktop",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Desktop",
+                "default": 40,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_mobile",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Mobile",
+                "default": 36,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_weight",
+                "label": "Title3 Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "600",
+                        "label": "Semibold"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "500",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_family",
+                "label": "Title3 Font Family",
+                "options": [
+                    {
+                        "value": "Shatoshi",
+                        "label": "Shatoshi"
+                    },
+                    {
+                        "value": "Bebas Neue",
+                        "label": "Bebas Nueu"
+                    }
+                ],
+                "default": "Bebas Neue",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "font_weight",
+                "label": "Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "500"
+            },
+            {
+                "type": "checkbox",
+                "id": "image_description",
+                "label": "Image Description",
+                "default": false
+            },
+            {
+                "type": "richtext",
+                "id": "image_description_text",
+                "label": "Image Description Text",
+                "default": "<p> Image Description </p>",
+                "visible_if": "{{ block.settings.image_description == true }}"
+            },
+        ]
+    },
+    {
+        "type": "content",
+        "name": "Content",
+        "settings": [
+            {
+                "type": "checkbox",
+                "id": "number",
+                "label": "Number Option",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "box_number",
+                "label": "Box Number",
+                "default": "01",
+                "visible_if": "{{ block.settings.number == true }}"
+            },
+            {
+                "type": "select",
+                "id": "number_top_or_left",
+                "label": "Number Top Or Left",
+                "options": [
+                    {
+                        "value": "column",
+                        "label": "Column"
+                    },
+                    {
+                        "value": "row",
+                        "label": "Row"
+                    }
+                ],
+                "default": "row",
+                "visible_if": "{{ block.settings.number == true }}"
+            },
+            {
+                "type": "text",
+                "id": "title",
+                "label": "Title",
+                "default": "Section Title"
+            },
+            {
+                "type": "select",
+                "id": "align_items_content",
+                "label": "Align Content Top Bottom",
+                "options": [
+                    {
+                        "value": "flex-start",
+                        "label": "flex-start"
+                    },
+                    {
+                        "value": "center",
+                        "label": "center"
+                    },
+                    {
+                        "value": "flex-end",
+                        "label": "flex-end"
+                    }
+                ],
+                "default": "center",
+            },
+            {
+                "type": "checkbox",
+                "id": "align_items_content_align_checkbox",
+                "label": "Align Items Checkbox",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "align_items_content_align",
+                "label": "Align Content Left Right center",
+                "options": [
+                    {
+                        "value": "flex-start",
+                        "label": "flex-start"
+                    },
+                    {
+                        "value": "center",
+                        "label": "center"
+                    },
+                    {
+                        "value": "flex-end",
+                        "label": "flex-end"
+                    }
+                ],
+                "default": "center",
+            },
+            {
+                "type": "range",
+                "id": "title_description_gap",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Title Description Gap",
+                "default": 5,
+            },
+            {
+                "type": "header",
+                "content": "Title2 All Cusomize Opion",
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "checkbox",
+                "id": "title2",
+                "label": "Title2",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "title2_text",
+                "label": "Title2",
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_font_size",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title2",
+                "default": 52,
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_font_size_desktop",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title2 Desktop",
+                "default": 40,
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_font_size_mobile",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title2 Mobile",
+                "default": 36,
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title2_font_weight",
+                "label": "Title2 Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "600",
+                        "label": "Semibold"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "500",
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "checkbox",
+                "id": "titl2_margin_top_checkbox",
+                "label": "Title2 Margin Top Checkbox",
+                "default": false,
+                                "visible_if": "{{ block.settings.title2 == true and block.settings.titl2_margin_top_checkbox == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_margin_top",
+                "min": -10,
+                "max": 10,
+                "step": 1,
+                "unit": "px",
+                "label": "Title2 Margin Top",
+                "default": 0,
+                "visible_if": "{{ block.settings.title2 == true and block.settings.titl2_margin_top_checkbox == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_margin_top_desktop",
+                "min": -10,
+                "max": 10,
+                "step": 1,
+                "unit": "px",
+                "label": "Title2 Margin Top Desktop",
+                "default": 0,
+                "visible_if": "{{ block.settings.title2 == true and block.settings.titl2_margin_top_checkbox == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title2_margin_top_mobile",
+                "min": -10,
+                "max": 10,
+                "step": 1,
+                "unit": "px",
+                "label": "Title2 Margin Top Mobile",
+                "default": 0,
+                "visible_if": "{{ block.settings.title2 == true and block.settings.titl2_margin_top_checkbox == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title2_font_family",
+                "label": "Title2 Font Family",
+                "options": [
+                    {
+                        "value": "Shatoshi",
+                        "label": "Shatoshi"
+                    },
+                    {
+                        "value": "Bebas Neue",
+                        "label": "Bebas Nueu"
+                    },
+                    {
+                        "value": "BDOgrostek",
+                        "label": "BDOgrostek"
+                    }
+                ],
+                "default": "Bebas Neue",
+                "visible_if": "{{ block.settings.title2 == true }}"
+            },
+            {
+                "type": "checkbox",
+                "id": "title3",
+                "label": "Title H3 Show",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "title_h3",
+                "label": "Title H3",
+                "default": "Section Title H3",
+                "visible_if": "{{  block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3",
+                "default": 52,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_desktop",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Desktop",
+                "default": 40,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_font_size_mobile",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Font Size Title3 Mobile",
+                "default": 36,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_weight",
+                "label": "Title3 Font Weight",
+                "options": [
+                    {
+                        "value": "400",
+                        "label": "Regular"
+                    },
+                    {
+                        "value": "500",
+                        "label": "Medium"
+                    },
+                    {
+                        "value": "600",
+                        "label": "Semibold"
+                    },
+                    {
+                        "value": "700",
+                        "label": "Bold"
+                    }
+                ],
+                "default": "500",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "select",
+                "id": "title3_font_family",
+                "label": "Title3 Font Family",
+                "options": [
+                    {
+                        "value": "Shatoshi",
+                        "label": "Shatoshi"
+                    },
+                    {
+                        "value": "Bebas Neue",
+                        "label": "Bebas Nueu"
+                    },
+                    {
+                        "value": "BDOgrostek",
+                        "label": "BDOgrostek"
+                    }
+                ],
+                "default": "Bebas Neue",
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "range",
+                "id": "title3_top_spacing_margin",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Title3 Top Spacing Margin",
+                "default": 10,
+                "visible_if": "{{ block.settings.title3 == true }}"
+            },
+            {
+                "type": "richtext",
+                "id": "paragraph",
+                "label": "Paragraph",
+                "default": "<p> There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour</p>"
+            },
+            {
+                "type": "checkbox",
+                "id": "paragraph_width_checkbox",
+                "label": "Paragraph Width Checkbox",
+                "default": false
+            },
+            {
+                "type": "select",
+                "id": "description_heading_font_family",
+                "label": "Description Heading Font Family",
+                "options": [
+                    {
+                        "value": "Satoshi",
+                        "label": "Satoshi"
+                    },
+                    {
+                        "value": "Bebas",
+                        "label": "Bebas"
+                    },
+                    {
+                        "value": "BDOgrostek",
+                        "label": "BDOgrostek"
+                    }
+                ],
+                "default": "Bebas",
+            },
+            {
+                "type": "range",
+                "id": "paragraph_width",
+                "min": 0,
+                "max": 1200,
+                "step": 20,
+                "unit": "px",
+                "label": "Paragraph Width",
+                "default": 1200,
+                "visible_if": "{{ block.settings.paragraph_width_checkbox == true }}"
+            },
+            {
+                "type": "checkbox",
+                "id": "paragraph_font_size_checkbox",
+                "label": "Paragraph Font Size Checkbox",
+                "default": false
+            },
+            {
+                "type": "range",
+                "id": "paragraph_font_size",
+                "min": 0,
+                "max": 50,
+                "step": 1,
+                "unit": "px",
+                "label": "Paragraph Font Size",
+                "default": 18,
+                "visible_if": "{{ block.settings.paragraph_font_size_checkbox == true }}"
+            },
+            {
+                "type": "range",
+                "id": "content_list_gap",
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "unit": "px",
+                "label": "Content List Gap",
+                "default": 10,
+            },
+            {
+                "type": "checkbox",
+                "id": "ol_ul_strong_p_satoshi",
+                "label": "List Paragraph Strong Satoshi Font",
+                "default": false,
+            }
+        ]    
+    }
+  ],
+  "presets": [
+    {
+        "name": "Image Text Accordion",
+        "blocks": [
+            {
+                "type": "image"
+            },
+            {
+                "type": "content"
+            }
+        ]
+    }
+  ]
+}
+{% endschema %}
